@@ -1,0 +1,35 @@
+name: Ember 1.1 smoke test
+
+# Batch verification: runs ember_test.py (13 calls), writes results.json,
+# and commits it back to this repository so results can be read without
+# opening the Actions log. Requires repo Settings -> Actions -> General ->
+# Workflow permissions = "Read and write permissions" for the commit step.
+# The key lives in repo Secrets as META_MODEL_API_KEY.
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily 03:00 JST (18:00 UTC). Remove this block to stop auto-runs.
+    - cron: "0 18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  ember-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Ember batch test
+        env:
+          META_MODEL_API_KEY: ${{ secrets.META_MODEL_API_KEY }}
+        run: python ember_test.py
+      - name: Commit results.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json
+          git commit -m "Ember batch results $(date -u +%Y-%m-%dT%H:%M:%SZ)" || echo "no changes"
+          git push
