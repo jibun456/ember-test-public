@@ -1174,7 +1174,7 @@ class Runner:
         record = {"run": run_id, "cycle": cycle, "name": c["name"],
                   "effort": c["effort"], "temperature": temperature,
                   "max_tokens": c["max_tokens"], "meta": c["meta"],
-                  "retries_429": 0, "retries_5xx": 0,
+                  "retries_429": 0,
                   "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ",
                                           time.gmtime())}
         # Estimated tokens: prompt chars as an upper-bound proxy plus a
@@ -1206,22 +1206,6 @@ class Runner:
                     self.limiter.cooldown(min(wait, 30))
                     time.sleep(wait)
                     attempt += 1
-                    continue
-                # Transient backend errors (504 service_overloaded,
-                # 503 memory_pressure/backend_connection_lost, 500):
-                # retry with backoff instead of failing the cell.
-                # 2026-12-13: 274/274 fails in run 20261212T150452Z
-                # cycles 1-29 were these, in bursts.
-                if e.code in (500, 502, 503, 504) \
-                        and record["retries_5xx"] < 3:
-                    record["retries_5xx"] += 1
-                    wait = [10, 30, 60][record["retries_5xx"] - 1] \
-                        + random.uniform(0, 5)
-                    print("HTTP %s on %s/%s retry %d, wait %.0fs"
-                          % (e.code, c["name"], c["effort"],
-                             record["retries_5xx"], wait), flush=True)
-                    self.limiter.cooldown(min(wait, 30))
-                    time.sleep(wait)
                     continue
                 if e.code == 429:
                     with self.lock:
