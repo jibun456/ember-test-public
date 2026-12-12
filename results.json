@@ -1,20 +1,20 @@
 {
   "run": "20261212T210836Z",
   "model": "muse-ember-1.1",
-  "cycles_done": 9,
+  "cycles_done": 10,
   "temperature_supported": true,
   "totals": {
-    "prompt": 3454929,
-    "completion": 3139826,
-    "reasoning": 2611231,
-    "ok": 3613,
+    "prompt": 3528810,
+    "completion": 3489033,
+    "reasoning": 2901661,
+    "ok": 4011,
     "fail": 0,
     "http429": 0
   },
-  "converted_cost_usd": 1.3407841299999999,
+  "converted_cost_usd": 1.4681782499999998,
   "version": "2.3",
-  "cells_per_cycle": 404,
+  "cells_per_cycle": 398,
   "concurrency": 16,
   "rpm_limit": 100.0,
-  "updated_utc": "2026-12-12T21:46:13Z"
+  "updated_utc": "2026-12-12T21:51:02Z"
 }
