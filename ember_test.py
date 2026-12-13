@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Muse Ember 1.1 continuous verification loop v2.3 (GitHub Actions).
+"""Muse Ember 1.1 continuous verification loop v2.4 (GitHub Actions).
 
 Parallel version: ThreadPoolExecutor (default 16 workers) behind a dual
 token bucket capped at 100 requests/min and ~2.4M estimated tokens/min,
@@ -53,6 +53,10 @@ Cells per cycle (404 on odd cycles, 398 on even cycles):
   Each task has 3 data variants rotated by cycle, so wording is not
   repeated every cycle. Expected final-line answers are computed
   from structured data and re-verified in --selftest.
+- Public datasets 46 (v2.4): GSM8K 4 + IFEval 3 items x bare/tech x
+  minimal/low, JSQuAD/JNLI/JCommonsenseQA 3 items each x bare/tech
+  x minimal, sampled per cycle (seed=cycle) from extracted pools in
+  ember_data_v24.jsonl. Sources/licenses in ember_tasks_v24.py.
 
 Temperature alternates per cycle (default / 0.7) if supported.
 Cell order is shuffled each cycle. Every call is one JSON line in
@@ -673,6 +677,9 @@ D4_PROMPTS = build_d4_prompts(D2_CRITERIA)
 # v2.3 practical diversification tasks live in a sibling module.
 from ember_tasks_v23 import build_v23_cells, verify_v23
 
+# v2.4 public-dataset tasks (GSM8K/IFEval/JGLUE) + extracted data.
+from ember_tasks_v24 import build_v24_cells, verify_v24
+
 
 # ---------------------------------------------------------------------
 # Long context: needle (vault code) buried in synthetic filler with
@@ -838,6 +845,9 @@ def build_cells(cycle, run_seed):
     # Practical diversification (v2.3): 10 tasks x bare/tech x
     # minimal/low = 40 cells, data variant rotates by cycle.
     cells.extend(build_v23_cells(cycle, cell))
+    # Public datasets (v2.4): 46 cells sampled per cycle (seed=cycle)
+    # from GSM8K/IFEval/JSQuAD/JNLI/JCommonsenseQA pools.
+    cells.extend(build_v24_cells(cycle, cell))
     return cells
 
 
@@ -1039,6 +1049,10 @@ def selftest():
         names(build_cells(2, "selftest"))
     assert names(build_cells(1, "selftest")) == \
         names(build_cells(4, "selftest"))
+    # --- v2.4 checks ---
+    v24 = [c for c in cells if c["meta"]["group"] == "public_v24"]
+    assert len(v24) == 46, len(v24)
+    assert verify_v24()
     print("selftest OK")
     return 0
 
@@ -1263,7 +1277,7 @@ def main():
     after_free = now_iso > FREE_END_UTC
     continue_after_free = os.path.exists("CONTINUE_AFTER_FREE")
     single_cycle = after_free and not continue_after_free
-    print("run %s v2.3 budget=%.0fmin cost_cap=$%.2f concurrency=%d "
+    print("run %s v2.4 budget=%.0fmin cost_cap=$%.2f concurrency=%d "
           "rpm=%.0f single_cycle=%s"
           % (run_id, budget_min, cost_cap, concurrency, rpm,
              single_cycle), flush=True)
@@ -1312,7 +1326,7 @@ def main():
         summary = {"run": run_id, "model": MODEL, "cycles_done": cycle,
                    "temperature_supported": temp_supported,
                    "totals": totals, "converted_cost_usd": cost,
-                   "version": "2.3", "cells_per_cycle": len(cells),
+                   "version": "2.4", "cells_per_cycle": len(cells),
                    "concurrency": concurrency, "rpm_limit": rpm,
                    "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ",
                                                 time.gmtime())}
