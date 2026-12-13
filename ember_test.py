@@ -53,10 +53,12 @@ Cells per cycle (404 on odd cycles, 398 on even cycles):
   Each task has 3 data variants rotated by cycle, so wording is not
   repeated every cycle. Expected final-line answers are computed
   from structured data and re-verified in --selftest.
-- Public datasets 46 (v2.4): GSM8K 4 + IFEval 3 items x bare/tech x
-  minimal/low, JSQuAD/JNLI/JCommonsenseQA 3 items each x bare/tech
-  x minimal, sampled per cycle (seed=cycle) from extracted pools in
-  ember_data_v24.jsonl. Sources/licenses in ember_tasks_v24.py.
+- Public datasets 60 (v2.4): core GSM8K/IFEval/JSQuAD/JNLI/
+  JCommonsenseQA every cycle (32 cells) + 7 of 13 rotating sources
+  (MMLU/ARC/HellaSwag/BBH/TruthfulQA/SimpleQA/MATH-500/HumanEval/
+  MBPP/MGSM-ja/JaNLI/JHumanEval/M-IFEval-Ja, 28 cells), sampled per
+  cycle (seed=cycle) from ember_data_v24.jsonl pools.
+  Sources/licenses in ember_tasks_v24.py.
 
 Temperature alternates per cycle (default / 0.7) if supported.
 Cell order is shuffled each cycle. Every call is one JSON line in
@@ -845,8 +847,8 @@ def build_cells(cycle, run_seed):
     # Practical diversification (v2.3): 10 tasks x bare/tech x
     # minimal/low = 40 cells, data variant rotates by cycle.
     cells.extend(build_v23_cells(cycle, cell))
-    # Public datasets (v2.4): 46 cells sampled per cycle (seed=cycle)
-    # from GSM8K/IFEval/JSQuAD/JNLI/JCommonsenseQA pools.
+    # Public datasets (v2.4): 60 cells sampled per cycle (seed=cycle)
+    # from 18 public-dataset pools (core + rotating).
     cells.extend(build_v24_cells(cycle, cell))
     return cells
 
@@ -1051,7 +1053,7 @@ def selftest():
         names(build_cells(4, "selftest"))
     # --- v2.4 checks ---
     v24 = [c for c in cells if c["meta"]["group"] == "public_v24"]
-    assert len(v24) == 46, len(v24)
+    assert len(v24) == 60, len(v24)
     assert verify_v24()
     print("selftest OK")
     return 0
