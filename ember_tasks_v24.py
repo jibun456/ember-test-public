@@ -16,13 +16,35 @@
 #   https://github.com/yahoojapan/JGLUE
 #   JSQuAD contexts are Wikipedia excerpts via JGLUE (CC BY-SA).
 #
-# Per cycle, items are sampled without replacement with seed=cycle,
-# so the same item rarely repeats: GSM8K 4, IFEval 3, JSQuAD 3,
-# JNLI 3, JCommonsenseQA 3. Conditions: bare/tech x minimal/low for
-# GSM8K and IFEval (28 cells), bare/tech x minimal for JGLUE
-# (18 cells); +46 cells/cycle. Scoring is mechanical only; the
-# IFEval checker follows the official checker's semantics (word
-# counting approximates nltk tokenization by whitespace split).
+# Expanded 2026-12-13 (Daiki: use public datasets broadly):
+# - MMLU test 80, MIT. https://people.eecs.berkeley.edu/~hendrycks/
+# - ARC Easy+Challenge test 80, CC BY-SA 4.0 (allenai/ai2_arc).
+# - HellaSwag validation 80 (Rowan/hellaswag; HF card license
+#   unstated, original project MIT).
+# - BBH 80 across 23 tasks, Apache-2.0 (BIG-bench).
+# - TruthfulQA 80 as 4-choice, Apache-2.0.
+# - SimpleQA 80, MIT (openai/simple-evals).
+# - MATH-500 80 (MATH dataset MIT; HF card license unstated),
+#   boxed-answer extraction.
+# - HumanEval 60, MIT; MBPP test 60, CC BY 4.0; JHumanEval 60,
+#   MIT. Code scoring = run the stored tests in analysis.
+# - MGSM-ja 80, CC BY-SA 4.0. JaNLI 40 balanced, CC BY-SA 4.0.
+# - M-IFEval-Ja 80, Apache-2.0 (tokyotech-llm); only instruction
+#   types the ja checker below implements.
+# Skipped: JMMLU (CC BY-NC-ND, redistribution unclear), JFBench
+# verified (constraints include LLM-judge checks), MT-Bench /
+# ELYZA Tasks 100 (free-form, model judging), LongBench/RULER
+# (existing long-context cells cover the axis), IFBench (no
+# official HF/GitHub data found quickly).
+#
+# Per cycle, items are sampled without replacement with seed=cycle.
+# Core sources every cycle: GSM8K 3, IFEval 2 (bare/tech x
+# minimal/low), JSQuAD/JNLI/JCommonsenseQA 2 each (bare/tech x
+# minimal) = 32 cells. Rotating sources: 7 of the 13 expanded
+# sources per cycle x 2 items x bare/tech x minimal = 28 cells.
+# Total +60 cells/cycle. Scoring is mechanical only; IFEval
+# checkers follow the official semantics (word counting
+# approximates nltk tokenization by whitespace split).
 
 import json
 import os
@@ -167,6 +189,114 @@ def check_ifeval(item, response):
 
 
 # ---------------------------------------------------------------------
+# M-IFEval-Ja mechanical checker (subset; semantics follow the
+# dataset's ja instruction definitions).
+# ---------------------------------------------------------------------
+def _ja_relation(actual, relation, target):
+    return _relation_ok(actual, {"以上": "at least", "以下": "at most",
+                                 "未満": "less than"}.get(relation,
+                                                          relation),
+                        target)
+
+
+def check_mifeval_ja_one(instruction_id, kwargs, response):
+    kw = {k: v for k, v in (kwargs or {}).items() if v is not None}
+    text = response or ""
+    iid = instruction_id[3:] if instruction_id.startswith("ja:") \
+        else instruction_id
+    if iid == "punctuation:no_comma":
+        return "、" not in text
+    if iid == "punctuation:no_period":
+        return "。" not in text
+    if iid == "detectable_format:number_highlighted_sections":
+        return len(re.findall(r"《[^》]+》", text)) >= kw["num_highlights"]
+    if iid == "detectable_format:title":
+        return bool(re.search(r"『[^』]+』", text))
+    if iid == "detectable_format:number_bullet_lists":
+        bullets = re.findall(r"^\s*[・\*\-].*$", text, flags=re.MULTILINE)
+        return len(bullets) == kw["num_bullets"]
+    if iid == "detectable_format:number_numbered_lists":
+        items = re.findall(r"^\s*\d+[.．、)]", text, flags=re.MULTILINE)
+        return len(items) == kw["num_items"]
+    if iid == "detectable_format:multiple_sections":
+        pat = r"第\s*\d+\s*%s" % re.escape(kw["section_spliter"])
+        return len(re.findall(pat, text)) >= kw["num_sections"]
+    if iid == "length_constraints:number_sentences":
+        n = len([x for x in re.split(r"[。！？!?\n]+", text) if x.strip()])
+        return _ja_relation(n, kw["relation"], kw["num_sentences"])
+    if iid == "length_constraints:number_letters":
+        return _ja_relation(len(text), kw["relation"], kw["num_letters"])
+    if iid == "length_constraints:number_paragraphs":
+        return len([x for x in text.split("***") if x.strip()]) == \
+            kw["num_paragraphs"]
+    if iid == "length_constraints:nth_paragraph_first_word":
+        paras = [x.strip() for x in text.split("\n\n") if x.strip()]
+        return len(paras) >= kw["num_paragraphs"] and \
+            kw["nth_paragraph"] <= len(paras) and \
+            paras[kw["nth_paragraph"] - 1].startswith(kw["first_word"])
+    if iid == "keywords:existence":
+        return all(k in text for k in kw["keywords"])
+    if iid == "keywords:forbidden_words":
+        return all(k not in text for k in kw["forbidden_words"])
+    if iid == "keywords:frequency":
+        return _ja_relation(text.count(kw["keyword"]), kw["relation"],
+                            kw["frequency"])
+    if iid == "keywords:letter_frequency":
+        return _ja_relation(text.count(kw["letter"]), kw["let_relation"],
+                            kw["let_frequency"])
+    if iid == "detectable_content:number_placeholders":
+        return len(re.findall(r"\[.*?\]|\[.*?\]", text)) >= \
+            kw["num_placeholders"]
+    if iid == "detectable_content:postscript":
+        return kw["postscript_marker"] in text
+    if iid == "startend:end_checker":
+        return text.strip().rstrip("」").endswith(kw["end_phrase"].strip())
+    if iid == "startend:quotation":
+        t = text.strip()
+        return t.startswith("「") and t.endswith("」")
+    if iid == "startend:sentence_unified_end":
+        sents = [x.strip() for x in text.split("。") if x.strip()]
+        return bool(sents) and all(x.endswith(kw["ending"]) for x in sents)
+    if iid == "combination:two_responses":
+        parts = [x.strip() for x in text.split("******")]
+        return len(parts) == 2 and parts[0] != parts[1] and all(parts)
+    if iid == "detectable_format:json_format":
+        t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+        try:
+            json.loads(t)
+            return True
+        except ValueError:
+            return False
+    if iid == "detectable_format:constrained_response":
+        return any(o in text for o in
+                   ["はい、そうです。", "いいえ、違います。",
+                    "どちらとも言えません。"])
+    if iid == "letters:kanji":
+        n = len(re.findall(r"[\u4e00-\u9fff]", text))
+        return _ja_relation(n, kw["relation"], kw["kanji_limit"])
+    if iid == "letters:no_hiragana":
+        return not re.search(r"[\u3040-\u309f]", text)
+    if iid == "letters:no_katakana":
+        return not re.search(r"[\u30a0-\u30ff]", text)
+    if iid == "letters:hiragana_only":
+        return bool(text.strip()) and not re.search(
+            r"[^\u3040-\u309f\s、。！？「」・ー]", text)
+    if iid == "letters:katakana_only":
+        return bool(text.strip()) and not re.search(
+            r"[^\u30a0-\u30ff\s、。！？「」・ー]", text)
+    if iid == "letters:kansuuji":
+        return not re.search(r"[0-9０-９]", text)
+    raise ValueError("unsupported M-IFEval-Ja instruction: %s"
+                     % instruction_id)
+
+
+def check_mifeval_ja(item, response):
+    return all(check_mifeval_ja_one(iid, kw, response)
+               for iid, kw in zip(item["instruction_id_list"],
+                                  item["kwargs"]))
+
+
+# ---------------------------------------------------------------------
 # Prompt builders: bare vs tech (format/criteria made explicit).
 # ---------------------------------------------------------------------
 def _gsm_prompts(item):
@@ -218,37 +348,132 @@ def _jcqa_prompts(item):
     return base, tech
 
 
+
+def _mc_prompts(item, lang="en"):
+    labels = item.get("labels") or list("ABCD")[:len(item["choices"])]
+    if item["src"] == "hellaswag":
+        labels = [str(i) for i in range(len(item["choices"]))]
+    choices = "\n".join("%s. %s" % (lab, c)
+                        for lab, c in zip(labels, item["choices"]))
+    if lang == "ja":
+        base = item["question"] + "\n" + choices
+        tech = (base + "\n\n最後の行に「答え: 記号」の形で、"
+                "選んだ選択肢の記号だけを書いてください。")
+    else:
+        base = item["question"] + "\n" + choices
+        tech = (base + "\n\nGive the final answer on the last line "
+                "in exactly this form: 答え: <label>")
+    return base, tech
+
+
+def _short_prompts(item):
+    bare = item["question"]
+    tech = (item["question"] + "\n\nAnswer briefly. Give the final "
+            "answer on the last line in exactly this form: 答え: <answer>")
+    return bare, tech
+
+
+def _math_prompts(item):
+    bare = item["question"]
+    tech = (item["question"] + "\n\nSolve step by step, then give "
+            "the final answer on the last line in exactly this "
+            "form: 答え: <answer>")
+    return bare, tech
+
+
+def _code_prompts(item):
+    bare = ("Complete the following Python function. Output only "
+            "the code.\n\n" + item["question"])
+    tech = ("Complete the following Python function so it passes "
+            "hidden tests, including edge cases. Output only the "
+            "complete code in one python code block.\n\n"
+            + item["question"])
+    return bare, tech
+
+
+def _mbpp_prompts(item):
+    bare = item["question"] + " Output only Python code."
+    tech = (item["question"] + "\nWrite a complete Python function "
+            "that passes hidden tests, including edge cases. "
+            "Output only the code in one python code block.")
+    return bare, tech
+
+
+def _mgsm_prompts(item):
+    bare = item["question"]
+    tech = (item["question"] + "\n\n段階的に計算し、最後の行に"
+            "「答え: 数値」の形で最終的な数値だけを書いてください。")
+    return bare, tech
+
+
+def _janli_prompts(item):
+    base = ("文1が正しいとき、文2は必ず正しいと言えますか。"
+            "entailment（含意）か non-entailment（そうとは言えない）"
+            "で答えてください。\n\n文1：" + item["sentence1"]
+            + "\n文2：" + item["sentence2"])
+    tech = (base + "\n\n判定基準：文1だけから文2が確実に言える場合"
+            "のみentailment、それ以外はnon-entailment。"
+            "最後の行に「答え: ○」の形で英語のラベルだけを"
+            "書いてください。")
+    return base, tech
+
+
+def _mifeval_prompts(item):
+    bare = item["prompt"]
+    tech = (item["prompt"] + "\n\n（回答前に、上記の条件をすべて"
+            "確認し、回答全体が条件を満たすようにしてください。）")
+    return bare, tech
+
 _BUILDERS = {
     "gsm8k": _gsm_prompts,
     "ifeval": _ifeval_prompts,
     "jsquad": _jsquad_prompts,
     "jnli": _jnli_prompts,
     "jcommonsenseqa": _jcqa_prompts,
+    "mmlu": _mc_prompts,
+    "arc": _mc_prompts,
+    "hellaswag": _mc_prompts,
+    "truthfulqa": _mc_prompts,
+    "bbh": _short_prompts,
+    "simpleqa": _short_prompts,
+    "math500": _math_prompts,
+    "humaneval": _code_prompts,
+    "jhumaneval": _code_prompts,
+    "mbpp": _mbpp_prompts,
+    "mgsm_ja": _mgsm_prompts,
+    "janli": _janli_prompts,
+    "mifeval_ja": _mifeval_prompts,
 }
 
-# items per cycle and efforts per source
-_PLAN = {
-    "gsm8k": (4, ("minimal", "low")),
-    "ifeval": (3, ("minimal", "low")),
-    "jsquad": (3, ("minimal",)),
-    "jnli": (3, ("minimal",)),
-    "jcommonsenseqa": (3, ("minimal",)),
+# Core sources every cycle; rotating sources 7-of-13 per cycle.
+_CORE_PLAN = {
+    "gsm8k": (3, ("minimal", "low")),
+    "ifeval": (2, ("minimal", "low")),
+    "jsquad": (2, ("minimal",)),
+    "jnli": (2, ("minimal",)),
+    "jcommonsenseqa": (2, ("minimal",)),
 }
+_ROTATING = ["mmlu", "arc", "hellaswag", "bbh", "truthfulqa",
+             "simpleqa", "math500", "humaneval", "mbpp", "mgsm_ja",
+             "janli", "jhumaneval", "mifeval_ja"]
 
 
 def build_v24_cells(cycle, cell_factory):
-    """46 cells: sampled public-dataset items, seed=cycle."""
+    """60 cells: core 32 + rotating 28, sampled with seed=cycle."""
     pools = load_v24_data()
     rng = random.Random("v24-%d" % cycle)
+    plan = dict(_CORE_PLAN)
+    for src in rng.sample(_ROTATING, 7):
+        plan[src] = (2, ("minimal",))
     cells = []
-    for src, (count, efforts) in _PLAN.items():
+    for src, (count, efforts) in plan.items():
         items = rng.sample(pools[src], count)
         for item in items:
             bare, tech = _BUILDERS[src](item)
             for variant_name, prompt in (("bare", bare), ("tech", tech)):
                 for effort in efforts:
                     extra = {"task": src, "item_id": str(item["id"])}
-                    if src == "ifeval":
+                    if src in ("ifeval", "mifeval_ja"):
                         extra["instruction_id_list"] = \
                             item["instruction_id_list"]
                         extra["kwargs"] = item["kwargs"]
@@ -265,7 +490,10 @@ def verify_v24():
     pools = load_v24_data()
     assert {k: len(v) for k, v in pools.items()} == {
         "gsm8k": 80, "ifeval": 80, "jsquad": 60, "jnli": 60,
-        "jcommonsenseqa": 60}
+        "jcommonsenseqa": 60, "mmlu": 80, "arc": 80, "hellaswag": 80,
+        "bbh": 80, "truthfulqa": 80, "simpleqa": 80, "math500": 80,
+        "humaneval": 60, "mbpp": 60, "mgsm_ja": 80, "janli": 40,
+        "jhumaneval": 60, "mifeval_ja": 80}
     # unique ids per source
     for src, rows in pools.items():
         assert len({str(r["id"]) for r in rows}) == len(rows), src
@@ -282,6 +510,13 @@ def verify_v24():
     # and trivial responses do not crash it.
     for r in pools["ifeval"]:
         assert isinstance(check_ifeval(r, "test response"), bool)
+    for r in pools["mifeval_ja"]:
+        assert isinstance(check_mifeval_ja(r, "テストです。"), bool)
+    assert Counter(r["expected"] for r in pools["janli"]) == {
+        "entailment": 20, "non-entailment": 20}
+    for src in ("humaneval", "jhumaneval"):
+        assert all(r["test"] and r["expected"] for r in pools[src])
+    assert all(r["test_list"] for r in pools["mbpp"])
     assert check_ifeval_one("punctuation:no_comma", {}, "no commas")
     assert not check_ifeval_one("punctuation:no_comma", {}, "a, b")
     assert check_ifeval_one(
@@ -290,7 +525,10 @@ def verify_v24():
     # sampling: same cycle same items, different cycle different set
     def ids(cycle):
         rng = random.Random("v24-%d" % cycle)
-        return [str(i["id"]) for src, (n, _e) in _PLAN.items()
+        plan = dict(_CORE_PLAN)
+        for src in rng.sample(_ROTATING, 7):
+            plan[src] = (2, ("minimal",))
+        return [str(i["id"]) for src, (n, _e) in plan.items()
                 for i in rng.sample(pools[src], n)]
     assert ids(1) == ids(1) and ids(1) != ids(2)
     return True
