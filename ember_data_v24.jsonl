@@ -1278,3 +1278,303 @@
 {"src": "mifeval_ja", "id": "101", "prompt": "フランケンシュタインの物語のあらすじを、漢字を50文字以上用いて答えてください。", "instruction_id_list": ["ja:letters:kanji"], "kwargs": [{"relation": "以上", "kanji_limit": 50}]}
 {"src": "mifeval_ja", "id": "162", "prompt": "学生会長としての責任を誓う宣誓を書いてください。ただし、全ての文末を「ます」で統一した自然な5行未満の文章に仕上げてください。", "instruction_id_list": ["ja:length_constraints:number_sentences", "ja:startend:sentence_unified_end"], "kwargs": [{"relation": "未満", "num_sentences": 5}, {"ending": "ます"}]}
 {"src": "mifeval_ja", "id": "134", "prompt": "次の指示に対してJSON形式で回答を送ってください。世界的に人気のあるK-POPのアイドルを5組紹介してください。ただし、応答には「年齢」「曲調」「ダンス」「ファン」という単語をキーワードとして入れてください。", "instruction_id_list": ["ja:detectable_format:json_format", "ja:keywords:existence"], "kwargs": [{}, {"keywords": ["年齢", "曲調", "ダンス", "ファン"]}]}
+{"src": "jsem", "id": "Conj1900", "sentence1": "明日ですけれども、町内の花火大会が開催されます。", "sentence2": "町内の花火大会が開催されます。", "expected": "yes"}
+{"src": "jsem", "id": "Conj1056", "sentence1": "急に寒くなったからインフルエンザが流行っているわけではない。", "sentence2": "急に寒くなったことが原因でインフルエンザが流行っている。", "expected": "no"}
+{"src": "jsem", "id": "Conj992", "sentence1": "お金があるから海外旅行に行けるわけではない。", "sentence2": "海外旅行に行ける理由はお金があることだ。", "expected": "no"}
+{"src": "jsem", "id": "Cond360", "sentence1": "来年フランスに行くなら、フランス語を勉強しないといけない。", "sentence2": "来年フランスに行く場合、フランス語を勉強しないといけない。", "expected": "unknown"}
+{"src": "jsem", "id": "Mod1782", "sentence1": "この景色は、写真で見たことがある。", "sentence2": "この景色は、写真でたまに見た。", "expected": "unknown"}
+{"src": "jsem", "id": "Mod575", "sentence1": "午後は雨が降りそうだ。", "sentence2": "午後は雨が降るに違いない。", "expected": "unknown"}
+{"src": "jsem", "id": "Mod721", "sentence1": "ウイルスの変異は、感染症の大流行につながりかねない。", "sentence2": "ウイルスの変異は、感染症の大流行につながる可能性が高い。", "expected": "unknown"}
+{"src": "jsem", "id": "Adv2446", "sentence1": "船は荒れた海をやすやすと進んだ。", "sentence2": "船は荒れた海を進んだ。", "expected": "yes"}
+{"src": "jsem", "id": "Conj1710", "sentence1": "花子は太郎が嫌いながゆえに、同席して嬉しいわけではない。", "sentence2": "花子は太郎と同席して嬉しい。", "expected": "no"}
+{"src": "jsem", "id": "Conj1627", "sentence1": "花子は模擬試験の成績が悪かったがゆえに志望校を変更したわけではない。", "sentence2": "花子は模擬試験の成績が悪かったため志望校を変更したわけではない。", "expected": "yes"}
+{"src": "jsem", "id": "Conj3091", "sentence1": "子供が寝ている間に仕事をした。", "sentence2": "子供が寝ていた。", "expected": "yes"}
+{"src": "jsem", "id": "Conj779", "sentence1": "ゆうべ寒かったせいか、風邪をひいてしまった。", "sentence2": "ゆうべ寒かったためか、風邪をひいてしまった。", "expected": "yes"}
+{"src": "jsem", "id": "Tor577", "sentence1": "花子は、ステーキ、トンカツなど、脂っこい食べ物が好きだ。", "sentence2": "花子はステーキとか、脂っこい食べ物が好きだ。", "expected": "yes"}
+{"src": "jsem", "id": "Conj2718", "sentence1": "太郎は地元に帰った際に同窓会に出席した。", "sentence2": "太郎は地元に帰るより先に同窓会に出席した。", "expected": "no"}
+{"src": "jsem", "id": "52", "sentence1": "どの偉大なテノール歌手も謙虚ではない。", "sentence2": "謙虚で偉大なテノール歌手がいる。", "expected": "no"}
+{"src": "jsem", "id": "Conj4090", "sentence1": "太郎は働かないで数年を過ごしている。", "sentence2": "太郎は働かなかった結果、数年を過ごしている。", "expected": "unknown"}
+{"src": "jsem", "id": "Adv2189", "sentence1": "NORADは、つねにミサイルを監視している。", "sentence2": "NORADは、ミサイルを監視していないことがある。", "expected": "no"}
+{"src": "jsem", "id": "Cond2047", "sentence1": "あのとき花子が持ち株を売ったとしても、結局大損をしただろう。", "sentence2": "あのとき花子が持ち株を売ったとしても売らなかったとしても、結局大損をしただろう。", "expected": "yes"}
+{"src": "jsem", "id": "Tor111", "sentence1": "女子学生だけがレポートを提出した。", "sentence2": "女子学生だけがレポートを期日までに提出した。", "expected": "unknown"}
+{"src": "jsem", "id": "Adv2420", "sentence1": "社員たちの要望はとうとう社長に聞き入れられなかった。", "sentence2": "社員たちの要望が社長に聞き入れられなくなるまで時間がかかった。", "expected": "no"}
+{"src": "jsem", "id": "Conj45", "sentence1": "良い行いをしたから、良いことが返ってきた。", "sentence2": "良いことが返ってきた。", "expected": "yes"}
+{"src": "jsem", "id": "Conj1292", "sentence1": "花子は子供を持つことに憧れているため、結婚を考えていないわけではない。", "sentence2": "花子は結婚を考えていない。", "expected": "no"}
+{"src": "jsem", "id": "CV882", "sentence1": "日本代表はブラジル代表を相手に攻めあぐねていた。", "sentence2": "日本代表はブラジル代表を相手にうまく攻めていた。", "expected": "no"}
+{"src": "jsem", "id": "Aux475", "sentence1": "花子は電車の中で傘をなくしてしまった。", "sentence2": "花子が電車の中で傘をなくしてしまったのは好ましいことではない。", "expected": "yes"}
+{"src": "jsem", "id": "Cond75", "sentence1": "太郎が小説を書いたら、みんな驚く。", "sentence2": "太郎が小説を書くのなら、みんな驚く。", "expected": "unknown"}
+{"src": "jsem", "id": "CV863", "sentence1": "その旅行者は電車を乗り間違えた。", "sentence2": "その旅行者は電車に乗り忘れた。", "expected": "no"}
+{"src": "jsem", "id": "Aux609", "sentence1": "その会社は新しい事業をいくつも展開してきた。", "sentence2": "その会社は今まで新しい事業をいくつも展開し続けた。", "expected": "yes"}
+{"src": "jsem", "id": "Adv1048", "sentence1": "太郎は花子に二度と会えなかった。", "sentence2": "太郎は花子に会ったことがない。", "expected": "no"}
+{"src": "jsem", "id": "Adv222", "sentence1": "他人の家庭のことには、あまり口を出すべきではない。", "sentence2": "他人の家庭のことには、まったく口を出すべきではない。", "expected": "no"}
+{"src": "jsem", "id": "CV278", "sentence1": "その学生は早々と試験問題を解き終わった。", "sentence2": "その学生は早々と試験問題を解いた。", "expected": "yes"}
+{"src": "jsem", "id": "Tor198", "sentence1": "太郎もレポートを出した。", "sentence2": "太郎の他に、レポートを出した人がいる。", "expected": "yes"}
+{"src": "jsem", "id": "Adv127", "sentence1": "太郎は引退したので、もう試合に出ることはできない。", "sentence2": "太郎は引退したので、すでに試合に出ることはできない。", "expected": "unknown"}
+{"src": "jsem", "id": "Cond1822", "sentence1": "このまま順調に仕事が進んだとしても納期には間に合わない。", "sentence2": "このまま順調に仕事が進む場合、納期に間に合う。", "expected": "no"}
+{"src": "jsem", "id": "Tor446", "sentence1": "小学生にも分かるぐらい簡単に説明するのは難しい。", "sentence2": "小学生にも分かるほど簡単に説明するのは難しい。", "expected": "yes"}
+{"src": "jsem", "id": "Mod1966", "sentence1": "この事件の犯人が女性であることは間違いない。", "sentence2": "この事件の犯人は女性であるに違いない。", "expected": "yes"}
+{"src": "jsem", "id": "Adv529", "sentence1": "このゴムはよく伸びる。", "sentence2": "このゴムはきちんと伸びる。", "expected": "unknown"}
+{"src": "jsem", "id": "CP1120", "sentence1": "カラスが山の方へ飛んでいった。", "sentence2": "カラスが山の方から飛んでいった。", "expected": "no"}
+{"src": "jsem", "id": "Aux806", "sentence1": "親は子供に自転車を買ってあげた。", "sentence2": "親は子供に自転車を買ってやった。", "expected": "yes"}
+{"src": "jsem", "id": "404", "sentence1": "会計士が一人だけ会議に出席した。", "sentence2": "会計士は誰も会議に出席しなかった。", "expected": "no"}
+{"src": "jsem", "id": "Conj3368", "sentence1": "目的地に近づくにつれて、喜びが大きくなった。", "sentence2": "目的地に近づくと、喜びが大きくなった。", "expected": "yes"}
+{"src": "jsem", "id": "Mod2277", "sentence1": "当時花子に正常な判断能力がなかったということもなきにしもあらずだ。", "sentence2": "当時花子に正常な判断能力がなかった可能性は低い。", "expected": "unknown"}
+{"src": "jsem", "id": "Adv1087", "sentence1": "太郎が他人に迷惑をかけたのはわざとではなく、おそらく不注意によるものだ。", "sentence2": "太郎が他人に迷惑をかけたのはわざとではなく、不注意によるものだ。", "expected": "unknown"}
+{"src": "jsem", "id": "Mod308", "sentence1": "両親が私にしてくれたように、私も自分の子供に愛情を注ぎたい。", "sentence2": "両親が私にしてくれたみたいに、私も自分の子供に愛情を注ぎたい。", "expected": "yes"}
+{"src": "jsem", "id": "Mod671", "sentence1": "今日だけで二万歩歩いたかもしれない。", "sentence2": "今日だけで二万歩歩いたに違いない。", "expected": "unknown"}
+{"src": "jsem", "id": "Adv2124", "sentence1": "あのアイドルは、今もたびたびテレビに出る。", "sentence2": "あのアイドルは、今もいつもテレビに出る。", "expected": "no"}
+{"src": "jsem", "id": "CA76", "sentence1": "この肉は硬くて食べにくい。", "sentence2": "この肉は硬くて食べやすい。", "expected": "no"}
+{"src": "jsem", "id": "Adv2469", "sentence1": "太郎は夕日を見るためだけに、わざわざ外国まで出かけていく。", "sentence2": "太郎は夕日を見るためだけに、外国まで出かけていく。", "expected": "yes"}
+{"src": "jsem", "id": "Mod547", "sentence1": "あの人はとても男っぽい。", "sentence2": "あの人はとても男らしい。", "expected": "unknown"}
+{"src": "jsem", "id": "Aux51", "sentence1": "患者の容態は今、落ち着いている。", "sentence2": "患者の容態は今、落ち着いているところだ。", "expected": "yes"}
+{"src": "jsem", "id": "Adv1712", "sentence1": "毎日適度な運動をするようになってから、コレステロール値がだいぶ改善した。", "sentence2": "毎日適度な運動をするようになってから、コレステロール値がずいぶん改善した。", "expected": "unknown"}
+{"src": "jsem", "id": "Cond786", "sentence1": "今晩カレーにするならば、人参とジャガイモを買っておかないといけない。", "sentence2": "今晩カレーにする場合、人参とジャガイモを買っておかないといけない。", "expected": "unknown"}
+{"src": "jsem", "id": "Tor110", "sentence1": "女子学生だけがレポートを期日までに提出した。", "sentence2": "女子学生だけがレポートを提出した。", "expected": "unknown"}
+{"src": "jsem", "id": "Tor114", "sentence1": "女子学生のみがレポートを期日までに提出した。", "sentence2": "女子学生のみがレポートを提出した。", "expected": "unknown"}
+{"src": "jsem", "id": "Cond1999", "sentence1": "太郎が今日の試合で勝っているとしても、次の試合では勝てないだろう。", "sentence2": "太郎は今日の試合で勝っている。", "expected": "unknown"}
+{"src": "jsem", "id": "Conj2311", "sentence1": "太郎が歌い終わった後で、花子が歌い始めた。", "sentence2": "太郎が歌い終わる前に、花子が歌い始めた。", "expected": "no"}
+{"src": "jsem", "id": "CP935", "sentence1": "警察は住民に注意を呼びかけた。", "sentence2": "警察は住民と注意を呼びかけた。", "expected": "unknown"}
+{"src": "jsem", "id": "Conj5400", "sentence1": "その子供はポケットに手を入れたままで歩いている。", "sentence2": "その子供は歩いたままポケットに手を入れた。", "expected": "no"}
+{"src": "jsem", "id": "Aux638", "sentence1": "その招待客はデパートで高いワインを買ってきた。", "sentence2": "その招待客はデパートで高いワインを買っていった。", "expected": "no"}
+{"src": "jsem", "id": "Cond1829", "sentence1": "あと十人集まったとしてもサッカーはできない。", "sentence2": "あと十人集まるとしてもサッカーはできない。", "expected": "yes"}
+{"src": "jsem", "id": "Coo107", "sentence1": "マイクがライオンに、トムが熊に襲われた男を助けた。", "sentence2": "マイクがトムを助けた。", "expected": "unknown"}
+{"src": "jsick", "id": "143", "sentence1": "水難救助をして救命胴着を着ている人は一人もいない", "sentence2": "このグループの人々は水難救助を練習していて、救命胴着具を着ている", "expected": "contradiction"}
+{"src": "jsick", "id": "4070", "sentence1": "男性は木にナイフを投げている", "sentence2": "男性が戸外にいて、近くにある標的にナイフを投げている", "expected": "neutral"}
+{"src": "jsick", "id": "3388", "sentence1": "ジャイアントパンダがいくらかの竹を食べている", "sentence2": "一頭のジャイアントパンダが竹の茎を食べている", "expected": "neutral"}
+{"src": "jsick", "id": "2556", "sentence1": "男性がギターを梱包している", "sentence2": "男性がギターを弾いている", "expected": "neutral"}
+{"src": "jsick", "id": "4532", "sentence1": "男性が馬に乗っている", "sentence2": "男性が車両を運転している", "expected": "neutral"}
+{"src": "jsick", "id": "4462", "sentence1": "海の方へ走っているカップルは一組もいない", "sentence2": "カップルが海の方へ走っている", "expected": "contradiction"}
+{"src": "jsick", "id": "4206", "sentence1": "誰も一片のパンを薄切りにしていない", "sentence2": "男性がいくらかのパンを薄切りにしている", "expected": "contradiction"}
+{"src": "jsick", "id": "2370", "sentence1": "男性はアコースティックギターを弾いている", "sentence2": "男性はアコースティックのギターを弾いている", "expected": "entailment"}
+{"src": "jsick", "id": "8788", "sentence1": "幼い女の子が立体駐車場の近くの歩道で縄跳びをしている", "sentence2": "女の子が立体駐車場の近くの歩道で縄跳びをしている", "expected": "entailment"}
+{"src": "jsick", "id": "365", "sentence1": "サッカー選手がボールをゴールから蹴り出している", "sentence2": "サッカー選手がボールをゴールに蹴り込んでいる", "expected": "contradiction"}
+{"src": "jsick", "id": "5969", "sentence1": "上半身裸の男の子がきれいな顔をしている", "sentence2": "ブロンドの子供が黄色のボトルを抱えている", "expected": "neutral"}
+{"src": "jsick", "id": "8911", "sentence1": "中西部の男性が他の人々の近くにある街灯柱に背中をもたれさせて立っている", "sentence2": "男性が柱に寄りかかっていて、人々に囲まれている", "expected": "neutral"}
+{"src": "jsick", "id": "6872", "sentence1": "数匹の白い犬が海辺に沿って走っていてジャンプしている", "sentence2": "二匹の白い犬が海辺に沿って走っていてジャンプしている", "expected": "entailment"}
+{"src": "jsick", "id": "2065", "sentence1": "十代の男の子がウェブカメラで女の子に話しかけていない", "sentence2": "十代の男の子がウェブカメラで女の子に話しかけている", "expected": "contradiction"}
+{"src": "jsick", "id": "3953", "sentence1": "バイク乗りがフェンスから走り去っている", "sentence2": "バイク乗りがフェンスの上に沿って走っている", "expected": "neutral"}
+{"src": "jsick", "id": "6633", "sentence1": "馬がハードルを跳んでいて、背中に騎手を乗せている", "sentence2": "騎手のいない馬がハードルの上に落ちている", "expected": "neutral"}
+{"src": "jsick", "id": "1141", "sentence1": "女性がクルマエビを衣に浸けている", "sentence2": "女性がエビを衣に浸けている", "expected": "entailment"}
+{"src": "jsick", "id": "4352", "sentence1": "吠えている犬は一匹もいない", "sentence2": "犬が吠えている", "expected": "contradiction"}
+{"src": "jsick", "id": "3997", "sentence1": "男の子がピアノを弾いている", "sentence2": "ある人がギターを弾いている男性の近くで歌っている", "expected": "neutral"}
+{"src": "jsick", "id": "2468", "sentence1": "あるグループの人々が歌っている", "sentence2": "数人の人が歌っている", "expected": "entailment"}
+{"src": "jsick", "id": "8776", "sentence1": "幼児がプラスチック製のスクーターのおもちゃに乗っている", "sentence2": "幼い子供が三輪スクーターに乗って歩道を走っている", "expected": "neutral"}
+{"src": "jsick", "id": "1011", "sentence1": "数頭の馬が緑の芝生の上で激しく競争し、障害物を跳び越えている", "sentence2": "何頭かの馬が緑の芝生の上で激しく競争し、障害物を跳び越えている", "expected": "entailment"}
+{"src": "jsick", "id": "840", "sentence1": "登山道具を持った男性が垂直な白い岩からぶら下がっている", "sentence2": "登山に使われる道具を持った男性が白い垂直な岩からぶら下がっている", "expected": "entailment"}
+{"src": "jsick", "id": "8909", "sentence1": "中西部の男性が他の人々の近くにある街灯柱に背中をもたれさせて立っている", "sentence2": "男性が柱に寄りかかっていて、囲まれている", "expected": "neutral"}
+{"src": "jsick", "id": "7796", "sentence1": "左の方に突進しているテニス選手は一人もいない", "sentence2": "テニス選手が左の方に突進している", "expected": "contradiction"}
+{"src": "jsick", "id": "2848", "sentence1": "女性は何かを料理していない", "sentence2": "女性は何かを料理している", "expected": "contradiction"}
+{"src": "jsick", "id": "3913", "sentence1": "ダンスをしている人々のグループはいない", "sentence2": "あるグループの人々がダンスをしている", "expected": "contradiction"}
+{"src": "jsick", "id": "9331", "sentence1": "四人の人が街の歩道に沿って歩いていて、そのうちの緑色の帽子をかぶった一人が携帯電話でしゃべっている", "sentence2": "四人の人が街の歩道に沿って歩いていて、そのうちの緑色の帽子をかぶった一人が携帯電話でしゃべっていない", "expected": "contradiction"}
+{"src": "jsick", "id": "175", "sentence1": "家族が、野球のボールを打っている小さな男の子を見ている", "sentence2": "男の子が野球のボールを打っている", "expected": "entailment"}
+{"src": "jsick", "id": "3968", "sentence1": "女性が大きなトウガラシを薄切りにしている", "sentence2": "ひとかけらのニンニクを薄切りにしている女性は一人もいない", "expected": "neutral"}
+{"src": "jsick", "id": "4399", "sentence1": "紙皿を切っている男性は一人もいない", "sentence2": "男性が紙皿を切っている", "expected": "contradiction"}
+{"src": "jsick", "id": "5202", "sentence1": "女性がいくらかのネバネバしたものをボウルから引っぱり出している", "sentence2": "女性がいくらかのネバネバしたものをボウルに入れている", "expected": "contradiction"}
+{"src": "jsick", "id": "571", "sentence1": "白と茶色の犬がやっとのことで水の中を歩いている", "sentence2": "水の中をやっとのことでゆっくり歩いている白と茶色の犬は一匹もいない", "expected": "contradiction"}
+{"src": "jsick", "id": "4404", "sentence1": "紙皿が男性に切られている", "sentence2": "男性は紙皿を切っている", "expected": "entailment"}
+{"src": "jsick", "id": "7797", "sentence1": "緑色のヘッドバンドを着けたテニス選手がボールを打っている", "sentence2": "緑色のヘッドバンドを着けたテニス選手はボールを打っている", "expected": "entailment"}
+{"src": "jsick", "id": "7029", "sentence1": "何人かの児童たちが遊び場で遊んでいる", "sentence2": "何人かの児童たちが遊び場で遊んでいない", "expected": "contradiction"}
+{"src": "jsick", "id": "6264", "sentence1": "二人の女性が砂浜でビキニを着ている", "sentence2": "二人の女性が裸であり、砂の上に立っている", "expected": "contradiction"}
+{"src": "jsick", "id": "6909", "sentence1": "女性が、白いベストと白い縁なし帽子と一緒に青いシャツを着ていて、しゃべりながら行進している", "sentence2": "白いベストと白い縁なし帽子と一緒に青いシャツを着ていて、しゃべりながら行進している女性は一人もいない", "expected": "contradiction"}
+{"src": "jsick", "id": "9204", "sentence1": "女性がペイントとコスチュームの断片を身に着けていて、混雑した街路でバイクに乗っている", "sentence2": "バイクが、ペイントとコスチュームの断片を身に着けている女性に混雑した街路で乗られている", "expected": "entailment"}
+{"src": "jsick", "id": "350", "sentence1": "黒い鞄を持った女の子が込み合った列車に乗っている", "sentence2": "群衆の中にいるアジア人の女性が黒い鞄を携帯している", "expected": "neutral"}
+{"src": "jsick", "id": "971", "sentence1": "ポーズをとっている男性が別の男性に見られている", "sentence2": "紫色のシャツを着た男性が別のシャツを黒く染めていて、そのシャツには面白い顔をしている犬を見ている男性が描かれている", "expected": "neutral"}
+{"src": "jsick", "id": "2878", "sentence1": "男性は機械の雄牛に乗っている", "sentence2": "ある人が機械の雄牛に乗っている", "expected": "entailment"}
+{"src": "jsick", "id": "7075", "sentence1": "赤い首輪を着けた黒い犬が面白そうに顔を水の中に入れている", "sentence2": "赤い首輪を着けた黒い犬が顔を水の中に入れている", "expected": "entailment"}
+{"src": "jsick", "id": "6399", "sentence1": "牧羊犬は羊の群れを寄せ集めている", "sentence2": "犬が、ほこりっぽい農場にいる白い羊の群れを集めている", "expected": "neutral"}
+{"src": "jsick", "id": "3219", "sentence1": "子猫が飽きてきている", "sentence2": "子猫はおもちゃで遊んでいる", "expected": "neutral"}
+{"src": "jsick", "id": "4555", "sentence1": "容器が男性によりキッチンの流し台の上で振られている", "sentence2": "男性がキッチンの流し台の上で容器を振っている", "expected": "entailment"}
+{"src": "jsick", "id": "1971", "sentence1": "ある人がギターを弾きながら歌っている", "sentence2": "その女性はアコースティックのギターを弾くか、または歌うことをしていない", "expected": "neutral"}
+{"src": "jsick", "id": "6457", "sentence1": "オレンジ色の救助ボートは水の上を突進している", "sentence2": "救助ボートはオレンジ色で、水の上を突進している", "expected": "entailment"}
+{"src": "jsick", "id": "1743", "sentence1": "男性が電子レンジのボタンを押している", "sentence2": "電子レンジのボタンは男性に押されている", "expected": "entailment"}
+{"src": "jsick", "id": "7279", "sentence1": "毛のふわふわした茶色の犬が草で覆われたエリアを走り抜けている", "sentence2": "茶色の犬は戸外で遊んでいる", "expected": "neutral"}
+{"src": "jsick", "id": "6861", "sentence1": "金色の犬が、丈が高い草の野原を走り抜けている", "sentence2": "金色の犬は、丈が高い草の野原を走り抜けている", "expected": "entailment"}
+{"src": "jsick", "id": "165", "sentence1": "数人の人々がカラフルな建物の前を歩いている", "sentence2": "人々が、たくさんの壁画がある建物の内側を歩いている", "expected": "neutral"}
+{"src": "jsick", "id": "7317", "sentence1": "男性が長袖の青いシャツとジーンズを着ていて、街路で自転車に乗っている", "sentence2": "男性が袖の長い青いシャツとジーンズを着ていて、街路で自転車に乗っている", "expected": "entailment"}
+{"src": "jsick", "id": "145", "sentence1": "水難救助をして救命胴着を着ている人は一人もいない", "sentence2": "仲間のグループが筏で流れに乗っている", "expected": "neutral"}
+{"src": "jsick", "id": "8103", "sentence1": "上半身裸の女性が茶色の物質を塗りつけられていて、後ろにぼやけた群衆がいる", "sentence2": "上半身裸の女性が茶色の物質を塗りつけられていて、後ろには誰もいない", "expected": "contradiction"}
+{"src": "jsick", "id": "1152", "sentence1": "男性がコンサートでピアノを弾いている", "sentence2": "男性がギターを弾いている", "expected": "contradiction"}
+{"src": "jsick", "id": "5871", "sentence1": "動物がある人の指を噛んでいる", "sentence2": "動物が誰かの手に噛みついている", "expected": "entailment"}
+{"src": "jsick", "id": "4535", "sentence1": "猫が一つの家具の下に潜り込んでいる", "sentence2": "動物が一つの家具の下に潜り込んでいる", "expected": "entailment"}
+{"src": "jsick", "id": "584", "sentence1": "その子供たちは大きな扉の前で遊んでいない", "sentence2": "その子供たちは大きな扉の前で遊んでいる", "expected": "contradiction"}
+{"src": "jsick", "id": "5472", "sentence1": "ある人が鍋の中の肉を油で炒めている", "sentence2": "ある人が鍋の中の肉を油で炒めていない", "expected": "contradiction"}
+{"src": "jemhopqa", "id": "8e03238ce78ca4c4cbd68e623edd7bd4", "context": "", "question": "女優杏さんの兄が卒業したのは何という大学ですか？", "expected": "青山学院大学"}
+{"src": "jemhopqa", "id": "6bb2785b498ebecffdf462805827e680", "context": "", "question": "日光街道と甲州街道、宿場が多かったのは？", "expected": "甲州街道"}
+{"src": "jemhopqa", "id": "5174cafc990f7fc692cbb7efdc87139c", "context": "", "question": "チキンラーメンを販売している会社の創業年はいつですか？", "expected": "1948年"}
+{"src": "jemhopqa", "id": "d266f9dec42316f4492f7b10af61f554", "context": "", "question": "エアバスA380とボーイング747はどちらも客室は2階建てですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "475ed5444fd30f0fb4e641857e26d4ad", "context": "", "question": "東名阪自動車道と伊勢自動車道、高速道路ナンバリングによる路線番号は違いますか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "e932407e748af5aa17fd0394bbb7020b", "context": "", "question": "映画『レ・ミゼラブル』(2012年)と『ワイルド・スピードX3 TOKYO DRIFT』、後に公開されたのは、『ワイルド・スピードX3 TOKYO DRIFT』ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "c0fc6d888b754fe75b3e707961a35a52", "context": "", "question": "『HUNTER×HUNTER』の作者の出身地は何県何市ですか？", "expected": "山形県新庄市"}
+{"src": "jemhopqa", "id": "d33b70ec831f7c8893993ff5fd31d00f", "context": "", "question": "藤島ジュリー景子の母親が死亡した年月日はいつですか？", "expected": "2021年8月14日"}
+{"src": "jemhopqa", "id": "be1b038973f3bdcae8cd23645805f6e4", "context": "", "question": "『シアー・ハート・アタック』と『クイーン II』、ロックフィールド・スタジオでレコーディングが行われたのはどちらですか？", "expected": "シアー・ハート・アタック"}
+{"src": "jemhopqa", "id": "2167328c8c66b2202232e77ee095944b", "context": "", "question": "生田斗真の弟は何大学何学部を卒業しましたか？", "expected": "中央大学法学部"}
+{"src": "jemhopqa", "id": "58c03204b452aafe27f1b5c7980b811d", "context": "", "question": "白濱亜嵐と杏、日本テレビのドラマに出演したのが早いのはどちらでしょう？", "expected": "杏"}
+{"src": "jemhopqa", "id": "b06dcd0961ac1e76735e9b458f81eb9c", "context": "", "question": "J1リーグとセリエAは、どちらもAFCに加盟していますか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "26944d1683656b6287d34d8486f62b4e", "context": "", "question": "『パプリカ』の曲を作詞・作曲・プロデュースしたアーティストが音楽活動を始めた年はいつですか？", "expected": "2009年"}
+{"src": "jemhopqa", "id": "a6c300397ad4c16dd02702a32bf6ebd6", "context": "", "question": "奥州市と酒田市はどちらも東北地方の都市ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "8d415850cb886e5e63121a8bd1f05e6f", "context": "", "question": "橋本龍太郎と徳川家広のうち、先に出生したのはどっち？", "expected": "橋本龍太郎"}
+{"src": "jemhopqa", "id": "915892424255afea08854fb07af166ac", "context": "", "question": "漫画『チェンソーマン』作者の出身地の都道府県はどこですか？", "expected": "秋田県"}
+{"src": "jemhopqa", "id": "631f439488a6bd9a61e4dd62dbfc3ddf", "context": "", "question": "小山駅と長野駅の所在する県は違いますか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "d557aabd993f595803d7c01ab53921c7", "context": "", "question": "榮倉奈々の義理叔母の甥は誰？", "expected": "賀来賢人"}
+{"src": "jemhopqa", "id": "4a58ecbebdea9ba4e63f508a84bcdd02", "context": "", "question": "『カードキャプターさくら』と『ピアノの森』はどちらも少女漫画ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "93d3fc0bc13841e928af6e8f03190b68", "context": "", "question": "『ジョーズ』と『Mr.ノーバディ』はどちらもユニバーサル・ピクチャーズが配給に関わった映画ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "c0237b876d1389aed323df38b871c8ea", "context": "", "question": "IPhone 11を開発した会社のCOOは誰ですか？", "expected": "ジェフ・ウィリアムズ"}
+{"src": "jemhopqa", "id": "e6dfd98ee15f830ad7bf5818348e2cc3", "context": "", "question": "ギリシャと北マケドニアの政治体制はどちらも共和制ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "43495ff4fff3aefc80eb2bc4be27764b", "context": "", "question": "安美錦竜児と千代鳳祐樹は二人とも九重部屋に所属していましたか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "b8a7ecd34506a4c1cc33c29be5b6f260", "context": "", "question": "佐々木主浩が所属する団体の現組織の設立年月日はいつですか？", "expected": "2010年10月15日"}
+{"src": "jemhopqa", "id": "c9f9e88867d36de5e325abb46ec2bc7c", "context": "", "question": "杉咲花の父の職業は？", "expected": "ギタリスト"}
+{"src": "jemhopqa", "id": "75a4fd8581011b4232fb543e2ee0e7c3", "context": "", "question": "『ガラスを割れ!』と『帰り道は遠回りしたくなる』、先に発売されたシングルは『帰り道は遠回りしたくなる』ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "66d615938fe77a4a782accdeadfd0a86", "context": "", "question": "佐久間大介が所属するグループは何年に活動開始しましたか？", "expected": "2012年"}
+{"src": "jemhopqa", "id": "d94be291c20e232c7f67bd67a2584595", "context": "", "question": "犬飼貴丈が所属する事務所の代表者は誰ですか？", "expected": "周防郁雄"}
+{"src": "jemhopqa", "id": "583bb4c62413471e3edacea3d7492767", "context": "", "question": "松下政経塾の創立者が亡くなったのは何年ですか？", "expected": "1989年"}
+{"src": "jemhopqa", "id": "ca6dbade876424baa561599336b2c4cd", "context": "", "question": "YOSHIKIとPATA、誕生日が早いのはYOSHIKIですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "149c56a498be054bc3966e3fbc19a5a1", "context": "", "question": "宮川彬良よりも小澤征爾のほうが年上ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "7fe82249607f4e242f52524fd3c7132e", "context": "", "question": "明石海峡大橋と大鳴門橋はどちらも吊橋ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "4cc219f606a1ed5e943b5d9e85b51e67", "context": "", "question": "東條英機が死没した施設は何という戦争の後に設置されましたか？", "expected": "第二次世界大戦"}
+{"src": "jemhopqa", "id": "d3601aa68d870746ac7802dfc0aee8fc", "context": "", "question": "長岡京に遷都される前の都の所在地は現在の何県にあたるでしょうか？", "expected": "奈良県"}
+{"src": "jemhopqa", "id": "866b32f2fe8a9dec061240b71c6f1d7e", "context": "", "question": "映画『コクリコ坂から』を配給した会社の本社が入っているビルの名前は何ですか？", "expected": "東宝日比谷ビル"}
+{"src": "jemhopqa", "id": "e5e57bd3bbe330ed647d2203bce7ac93", "context": "", "question": "島津斉興が藩主となった藩の藩庁があった城は？", "expected": "鹿児島城"}
+{"src": "jemhopqa", "id": "d96de874464c5b768733b2d7b79cb82c", "context": "", "question": "川崎重工業と任天堂、本社が京都にあるのは？", "expected": "任天堂"}
+{"src": "jemhopqa", "id": "888d47d71d99634ecbb0de253cde79fd", "context": "", "question": "小泉進次郎と小泉孝太郎のうち、先に出生したのはどっち？", "expected": "小泉孝太郎"}
+{"src": "jemhopqa", "id": "cba59b2b94a2069b63bd548ed25f9dcc", "context": "", "question": "小芝風花と唐沢寿明はどちらが先にうまれましたか？", "expected": "唐沢寿明"}
+{"src": "jemhopqa", "id": "2d7fdc6ecc532f3667a55d0e3cb4b492", "context": "", "question": "アヴァン・ジョーギアはロビー・アメルよりも年上ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "0db707837b3611c4f3365cf869bf799f", "context": "", "question": "徳川家宣の父方の祖父の墓所は何というお寺にありますか？", "expected": "輪王寺"}
+{"src": "jemhopqa", "id": "99633295d9c26f43c1bbefe565e64a51", "context": "", "question": "SUBARUの筆頭株主である企業の初代社長の名前は？", "expected": "豊田利三郎"}
+{"src": "jemhopqa", "id": "64e9da76872346510817495d3ffff624", "context": "", "question": "石清水八幡宮と京都市の豊国神社、旧社格が別格官幣社なのは？", "expected": "豊国神社"}
+{"src": "jemhopqa", "id": "a5dda44918d33681714638f30fba1663", "context": "", "question": "『ワイルド・スピード/スーパーコンボ』の前の話にあたる作品の監督は誰？", "expected": "F・ゲイリー・グレイ"}
+{"src": "jemhopqa", "id": "196745e97f5fd9efcad8283679040112", "context": "", "question": "法政大学と東海大学の校歌の作詞をしたのはどちらも詩人である佐藤春夫ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "44075e20f9ac9d318ce3d1096c639e11", "context": "", "question": "新城市と犬山市はどちらも市の木がありますか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "1471bd6dcc395592b34cb89ec301b102", "context": "", "question": "『おちょやん』の主演俳優の父親は誰ですか？", "expected": "木暮武彦"}
+{"src": "jemhopqa", "id": "dff616eff5f7d5de12d37561efcbe0de", "context": "", "question": "香取神宮と日光二荒山神社、千葉県にあるのはどちらですか？", "expected": "香取神宮"}
+{"src": "jemhopqa", "id": "feddbcfda8ee7a59cd9b069543218256", "context": "", "question": "六代目中村勘九郎と二代目中村獅童は、どちらの屋号も中村屋ですか？", "expected": "NO"}
+{"src": "jemhopqa", "id": "2ec3f7f1f916c3ad4b87c98d716f3814", "context": "", "question": "蓮佛美沙子が初出演した連続テレビ小説のオープニング曲のアーティストは？", "expected": "Mr.Children"}
+{"src": "jemhopqa", "id": "2357fcc843d8c5635405b292b84498e0", "context": "", "question": "フランシスコ・ザビエルと新島襄は、どちらが先に生まれましたか?", "expected": "フランシスコ・ザビエル"}
+{"src": "jemhopqa", "id": "b3c7706dc9ad1773babf23e2c17be650", "context": "", "question": "サム・ライミとジョディ・フォスターはどちらも映画監督ですか？", "expected": "YES"}
+{"src": "jemhopqa", "id": "d84ab29abe1197190f5ce47f581dd5cf", "context": "", "question": "『ラブリー』のオリジナルアーティストが卒業した大学はどこですか？", "expected": "東京大学"}
+{"src": "jemhopqa", "id": "e5582b3a5d2f1726c266cb918d017814", "context": "", "question": "IPodを製作している企業の本社所在地は？", "expected": "カリフォルニア州クパチーノ"}
+{"src": "jemhopqa", "id": "5c1533a4f35c124c196cd700f6e77b95", "context": "", "question": "大橋和也の出身都道府県の県庁所在地は何市ですか？", "expected": "福岡市"}
+{"src": "jemhopqa", "id": "7f4ec51000b09d70bea540dc460ba79b", "context": "", "question": "長瀬智也の所属していたアイドルグループの活動開始年は？", "expected": "1990年"}
+{"src": "jemhopqa", "id": "216294551af0e77451751ec1ccc5d7de", "context": "", "question": "福山雅治と小山田圭吾、ミュージシャンとしてデビューしたのが早いのはどちらでしょう？", "expected": "小山田圭吾"}
+{"src": "jemhopqa", "id": "eb39f28f51fdd6db26d8894d5558abee", "context": "", "question": "映画『風の谷のナウシカ』のプロデューサーが手掛けた、赤毛の少女を主人公とする作品のタイトルは何でしょうか？", "expected": "赤毛のアン"}
+{"src": "jemhopqa", "id": "a6ab2fac9a6f8af51610e24808cf20fa", "context": "", "question": "永山瑛太の実弟の職業は？", "expected": "俳優"}
+{"src": "jemhopqa", "id": "2fc01087de4ed31e4a0a3d6c39557363", "context": "", "question": "『しあわせの保護色』の楽曲でセンターポジションを務めた人物が所属する事務所は何ですか？", "expected": "乃木坂46合同会社"}
+{"src": "mbpp_ja", "id": "914", "question": "与えられた文字列が2つの交互の文字で構成されているかどうかをチェックする python 関数を書きなさい。", "expected": "914", "test_list": ["assert is_Two_Alter(\"abab\") == True", "assert is_Two_Alter(\"aaaa\") == False", "assert is_Two_Alter(\"xyz\") == False"]}
+{"src": "mbpp_ja", "id": "404", "question": "2つの数値の最小値を求める python 関数を書きなさい。", "expected": "404", "test_list": ["assert minimum(1,2) == 1", "assert minimum(-5,-4) == -5", "assert minimum(0,0) == 0"]}
+{"src": "mbpp_ja", "id": "892", "question": "文字列中の複数のスペースを削除する関数を書く。", "expected": "892", "test_list": ["assert remove_spaces('python  program')==('python program')", "assert remove_spaces('python   programming    language')==('python programming language')", "assert remove_spaces('python                     program')==('python program')"]}
+{"src": "mbpp_ja", "id": "818", "question": "与えられた文字列中の小文字を数える python 関数を書きなさい。", "expected": "818", "test_list": ["assert lower_ctr('abc') == 3", "assert lower_ctr('string') == 6", "assert lower_ctr('Python') == 5"]}
+{"src": "mbpp_ja", "id": "565", "question": "文字列を文字に分割する python 関数を書きなさい。", "expected": "565", "test_list": ["assert split('python') == ['p','y','t','h','o','n']", "assert split('Name') == ['N','a','m','e']", "assert split('program') == ['p','r','o','g','r','a','m']"]}
+{"src": "mbpp_ja", "id": "973", "question": "文字列を左回転する python 関数を書きなさい。", "expected": "973", "test_list": ["assert left_rotate(\"python\",2) == \"thonpy\"   ", "assert left_rotate(\"bigdata\",3 ) == \"databig\" ", "assert left_rotate(\"hadoop\",1 ) == \"adooph\" "]}
+{"src": "mbpp_ja", "id": "262", "question": "与えられたリストを2つの部分に分割する関数を書きなさい。", "expected": "262", "test_list": ["assert split_two_parts([1,1,2,3,4,4,5,1],3)==([1, 1, 2], [3, 4, 4, 5, 1])", "assert split_two_parts(['a', 'b', 'c', 'd'],2)==(['a', 'b'], ['c', 'd'])", "assert split_two_parts(['p', 'y', 't', 'h', 'o', 'n'],4)==(['p', 'y', 't', 'h'], ['o', 'n'])"]}
+{"src": "mbpp_ja", "id": "700", "question": "特定の範囲内にあるリストの要素数を数える関数を書きなさい。", "expected": "700", "test_list": ["assert count_range_in_list([10,20,30,40,40,40,70,80,99],40,100)==6", "assert count_range_in_list(['a','b','c','d','e','f'],'a','e')==5", "assert count_range_in_list([7,8,9,15,17,19,45],15,20)==3"]}
+{"src": "mbpp_ja", "id": "486", "question": "与えられた数の二項確率を計算する関数を書きなさい。", "expected": "486", "test_list": ["assert binomial_probability(10, 5, 1.0/3) == 0.13656454808718185", "assert binomial_probability(11, 6, 2.0/4) == 0.2255859375", "assert binomial_probability(12, 7, 3.0/5) == 0.227030335488"]}
+{"src": "mbpp_ja", "id": "802", "question": "ソートされた配列を生成するのに必要な回転数を数える python 関数を書きなさい。", "expected": "802", "test_list": ["assert count_Rotation([3,2,1],3) == 1", "assert count_Rotation([4,5,1,2,3],5) == 2", "assert count_Rotation([7,8,9,1,2,3],6) == 3"]}
+{"src": "mbpp_ja", "id": "369", "question": "立方体の横方向の表面積を求める関数を書きなさい。", "expected": "369", "test_list": ["assert lateralsurface_cuboid(8,5,6)==156", "assert lateralsurface_cuboid(7,9,10)==320", "assert lateralsurface_cuboid(10,20,30)==1800"]}
+{"src": "mbpp_ja", "id": "915", "question": "ラムダ関数を使って、与えられた配列の正負の数を並べ替える関数を書きなさい。", "expected": "915", "test_list": ["assert rearrange_numbs([-1, 2, -3, 5, 7, 8, 9, -10])==[2, 5, 7, 8, 9, -10, -3, -1]", "assert rearrange_numbs([10,15,14,13,-18,12,-20])==[10, 12, 13, 14, 15, -20, -18]", "assert rearrange_numbs([-20,20,-10,10,-30,30])==[10, 20, 30, -30, -20, -10]"]}
+{"src": "mbpp_ja", "id": "699", "question": "あるバイナリ文字列を別のバイナリ文字列に変換するのに必要なスワップの最小数を求める python 関数を書きなさい。", "expected": "699", "test_list": ["assert min_Swaps(\"1101\",\"1110\") == 1", "assert min_Swaps(\"1111\",\"0100\") == \"Not Possible\"", "assert min_Swaps(\"1110000\",\"0001101\") == 3"]}
+{"src": "mbpp_ja", "id": "218", "question": "2つの数を等しくするのに必要な最小演算を求める python 関数を書きなさい。", "expected": "218", "test_list": ["assert min_Operations(2,4) == 1", "assert min_Operations(4,10) == 4", "assert min_Operations(1,4) == 3"]}
+{"src": "mbpp_ja", "id": "300", "question": "最初のnビットの和が最後のnビットの和と同じであるような長さ2nのすべてのバイナリ列の数を求める関数を書きなさい。", "expected": "300", "test_list": ["assert count_binary_seq(1) == 2.0", "assert count_binary_seq(2) == 6.0", "assert count_binary_seq(3) == 20.0"]}
+{"src": "mbpp_ja", "id": "306", "question": "接頭辞から i 番目のインデックスまで、また i 番目の後にある与えられた k 番目の要素を含む、増加する部分列の最大和を求める関数を書きなさい。", "expected": "306", "test_list": ["assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11", "assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 2, 5) == 7", "assert max_sum_increasing_subseq([11, 15, 19, 21, 26, 28, 31], 7, 2, 4) == 71"]}
+{"src": "mbpp_ja", "id": "352", "question": "与えられた文字列のすべての文字が一意かどうかをチェックする python 関数を書きなさい。", "expected": "352", "test_list": ["assert unique_Characters('aba') == False", "assert unique_Characters('abc') == True", "assert unique_Characters('abab') == False"]}
+{"src": "mbpp_ja", "id": "557", "question": "文字列の大文字と小文字を切り替える関数を書いてください。", "expected": "557", "test_list": ["assert toggle_string(\"Python\")==(\"pYTHON\")", "assert toggle_string(\"Pangram\")==(\"pANGRAM\")", "assert toggle_string(\"LIttLE\")==(\"liTTle\")"]}
+{"src": "mbpp_ja", "id": "912", "question": "ln,mロブ数を求める関数を書きなさい。", "expected": "912", "test_list": ["assert int(lobb_num(5, 3)) == 35", "assert int(lobb_num(3, 2)) == 5", "assert int(lobb_num(4, 2)) == 20"]}
+{"src": "mbpp_ja", "id": "401", "question": "与えられた2つの入れ子になったタプルの要素をインデックス単位で加算する関数を書きなさい。", "expected": "401", "test_list": ["assert add_nested_tuples(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((7, 10), (7, 14), (3, 10), (8, 13))", "assert add_nested_tuples(((2, 4), (5, 6), (3, 10), (2, 11)), ((7, 8), (4, 10), (2, 2), (8, 4))) == ((9, 12), (9, 16), (5, 12), (10, 15))", "assert add_nested_tuples(((3, 5), (6, 7), (4, 11), (3, 12)), ((8, 9), (5, 11), (3, 3), (9, 5))) == ((11, 14), (11, 18), (7, 14), (12, 17))"]}
+{"src": "mbpp_ja", "id": "715", "question": "与えられた整数の文字列をタプルに変換する関数を書きなさい。", "expected": "715", "test_list": ["assert str_to_tuple(\"1, -5, 4, 6, 7\") == (1, -5, 4, 6, 7)", "assert str_to_tuple(\"1, 2, 3, 4, 5\") == (1, 2, 3, 4, 5)", "assert str_to_tuple(\"4, 6, 9, 11, 13, 14\") == (4, 6, 9, 11, 13, 14)"]}
+{"src": "mbpp_ja", "id": "456", "question": "与えられた文字列値のリストの中の文字列を反転させる関数を書きなさい。", "expected": "456", "test_list": ["assert reverse_string_list(['Red', 'Green', 'Blue', 'White', 'Black'])==['deR', 'neerG', 'eulB', 'etihW', 'kcalB']", "assert reverse_string_list(['john','amal','joel','george'])==['nhoj','lama','leoj','egroeg']", "assert reverse_string_list(['jack','john','mary'])==['kcaj','nhoj','yram']"]}
+{"src": "mbpp_ja", "id": "863", "question": "部分列の要素が連続した整数であるような、最も長い部分列の長さを求める関数を書きなさい。", "expected": "863", "test_list": ["assert find_longest_conseq_subseq([1, 2, 2, 3], 4) == 3", "assert find_longest_conseq_subseq([1, 9, 3, 10, 4, 20, 2], 7) == 4", "assert find_longest_conseq_subseq([36, 41, 56, 35, 44, 33, 34, 92, 43, 32, 42], 11) == 5"]}
+{"src": "mbpp_ja", "id": "888", "question": "与えられた入れ子のタプルの要素を減算する関数を書きなさい。", "expected": "888", "test_list": ["assert substract_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((-5, -4), (1, -4), (1, 8), (-6, 7))", "assert substract_elements(((13, 4), (14, 6), (13, 10), (12, 11)), ((19, 8), (14, 10), (12, 2), (18, 4))) == ((-6, -4), (0, -4), (1, 8), (-6, 7))", "assert substract_elements(((19, 5), (18, 7), (19, 11), (17, 12)), ((12, 9), (17, 11), (13, 3), (19, 5))) == ((7, -4), (1, -4), (6, 8), (-2, 7))"]}
+{"src": "mbpp_ja", "id": "548", "question": "与えられた数列の最長増加部分列の長さを求める関数を書きなさい。", "expected": "548", "test_list": ["assert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5", "assert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3", "assert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 "]}
+{"src": "mbpp_ja", "id": "373", "question": "立方体の体積を求める関数を書きなさい。", "expected": "373", "test_list": ["assert volume_cuboid(1,2,3)==6", "assert volume_cuboid(5,7,9)==315", "assert volume_cuboid(10,15,21)==3150"]}
+{"src": "mbpp_ja", "id": "314", "question": "次元2 x nの矩形格子について、選ばれた2つの数が隣接しないような最大和を求める関数を書きなさい。", "expected": "314", "test_list": ["assert max_sum_rectangular_grid([ [1, 4, 5], [2, 0, 0 ] ], 3) == 7", "assert max_sum_rectangular_grid([ [ 1, 2, 3, 4, 5], [ 6, 7, 8, 9, 10] ], 5) == 24", "assert max_sum_rectangular_grid([ [7, 9, 11, 15, 19], [21, 25, 28, 31, 32] ], 5) == 81"]}
+{"src": "mbpp_ja", "id": "246", "question": "バビロン法で平方根を計算する関数を書きなさい。", "expected": "246", "test_list": ["assert babylonian_squareroot(10)==3.162277660168379", "assert babylonian_squareroot(2)==1.414213562373095", "assert babylonian_squareroot(9)==3.0"]}
+{"src": "mbpp_ja", "id": "274", "question": "偶数指数の二項係数の和を求めるpython関数を書きなさい。", "expected": "274", "test_list": ["assert even_binomial_Coeff_Sum(4) == 8", "assert even_binomial_Coeff_Sum(6) == 32", "assert even_binomial_Coeff_Sum(2) == 2"]}
+{"src": "mbpp_ja", "id": "721", "question": "与えられたサイズ n*n の正方行列に対して，既存のすべての経路の平均が最大となる経路を求める関数を書け．", "expected": "721", "test_list": ["assert maxAverageOfPath([[1, 2, 3], [6, 5, 4], [7, 3, 9]], 3) == 5.2", "assert maxAverageOfPath([[2, 3, 4], [7, 6, 5], [8, 4, 10]], 3) == 6.2", "assert maxAverageOfPath([[3, 4, 5], [8, 7, 6], [9, 5, 11]], 3) == 7.2 "]}
+{"src": "mbpp_ja", "id": "842", "question": "与えられた配列の中で奇数回出現する数を求める関数を書きなさい。", "expected": "842", "test_list": ["assert get_odd_occurence([2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2], 13) == 5", "assert get_odd_occurence([1, 2, 3, 2, 3, 1, 3], 7) == 3", "assert get_odd_occurence([5, 7, 2, 7, 5, 2, 5], 7) == 5"]}
+{"src": "mbpp_ja", "id": "887", "question": "ビット演算子を使って、与えられた数が奇数かどうかをチェックする python 関数を書きなさい。", "expected": "887", "test_list": ["assert is_odd(5) == True", "assert is_odd(6) == False", "assert is_odd(7) == True"]}
+{"src": "mbpp_ja", "id": "664", "question": "与えられた偶数までの偶数の平均を求める python 関数を書きなさい。", "expected": "664", "test_list": ["assert average_Even(2) == 2", "assert average_Even(4) == 3", "assert average_Even(100) == 51"]}
+{"src": "mbpp_ja", "id": "169", "question": "n番目のペル数を計算する関数を書きなさい。", "expected": "169", "test_list": ["assert get_pell(4) == 12", "assert get_pell(7) == 169", "assert get_pell(8) == 408"]}
+{"src": "mbpp_ja", "id": "626", "question": "半円に内接する最大の三角形を求めるpython関数を書きなさい。", "expected": "626", "test_list": ["assert triangle_area(0) == 0", "assert triangle_area(-1) == -1", "assert triangle_area(2) == 4"]}
+{"src": "mbpp_ja", "id": "847", "question": "シングルトンタプルからリストをコピーする python 関数を書きなさい。", "expected": "847", "test_list": ["assert lcopy([1, 2, 3]) == [1, 2, 3]", "assert lcopy([4, 8, 2, 10, 15, 18]) == [4, 8, 2, 10, 15, 18]", "assert lcopy([4, 5, 6]) == [4, 5, 6]\n"]}
+{"src": "mbpp_ja", "id": "226", "question": "与えられた文字列の奇数インデックス値を持つ文字を削除する python 関数を書きなさい。", "expected": "226", "test_list": ["assert odd_values_string('abcdef') == 'ace'", "assert odd_values_string('python') == 'pto'", "assert odd_values_string('data') == 'dt'"]}
+{"src": "mbpp_ja", "id": "468", "question": "その配列の増加する部分配列の数を掛け合わせてできる最大の積を求める関数を書きなさい。", "expected": "468", "test_list": ["assert max_product([3, 100, 4, 5, 150, 6], 6) == 45000 ", "assert max_product([4, 42, 55, 68, 80], 5) == 50265600", "assert max_product([10, 22, 9, 33, 21, 50, 41, 60], 8) == 21780000 "]}
+{"src": "mbpp_ja", "id": "259", "question": "与えられた2つのタプルを最大化する関数を書け。", "expected": "259", "test_list": ["assert maximize_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((6, 7), (4, 9), (2, 9), (7, 10))", "assert maximize_elements(((2, 4), (5, 6), (3, 10), (2, 11)), ((7, 8), (4, 10), (2, 2), (8, 4))) == ((7, 8), (5, 10), (3, 10), (8, 11))", "assert maximize_elements(((3, 5), (6, 7), (4, 11), (3, 12)), ((8, 9), (5, 11), (3, 3), (9, 5))) == ((8, 9), (6, 11), (4, 11), (9, 12))"]}
+{"src": "mbpp_ja", "id": "136", "question": "電気代を計算する関数を書きなさい。", "expected": "136", "test_list": ["assert cal_electbill(75)==246.25", "assert cal_electbill(265)==1442.75", "assert cal_electbill(100)==327.5"]}
+{"src": "mbpp_ja", "id": "417", "question": "与えられたタプルのリストに共通する最初の要素を見つける関数を書きなさい。", "expected": "417", "test_list": ["assert group_tuples([('x', 'y'), ('x', 'z'), ('w', 't')]) == [('x', 'y', 'z'), ('w', 't')]", "assert group_tuples([('a', 'b'), ('a', 'c'), ('d', 'e')]) == [('a', 'b', 'c'), ('d', 'e')]", "assert group_tuples([('f', 'g'), ('f', 'g'), ('h', 'i')]) == [('f', 'g', 'g'), ('h', 'i')]"]}
+{"src": "mbpp_ja", "id": "281", "question": "与えられたリストの要素が一意かどうかをチェックする python 関数を書きなさい。", "expected": "281", "test_list": ["assert all_unique([1,2,3]) == True", "assert all_unique([1,2,1,2]) == False", "assert all_unique([1,2,3,4,5]) == True"]}
+{"src": "mbpp_ja", "id": "669", "question": "与えられたIPアドレスが有効かどうかを正規表現を使ってチェックする関数を書く。", "expected": "669", "test_list": ["assert check_IP(\"192.168.0.1\") == 'Valid IP address'", "assert check_IP(\"110.234.52.124\") == 'Valid IP address'", "assert check_IP(\"366.1.2.2\") == 'Invalid IP address'"]}
+{"src": "mbpp_ja", "id": "944", "question": "与えられた文字列の数字とその位置を区切って表示する関数を書きなさい。", "expected": "944", "test_list": ["assert num_position(\"there are 70 flats in this apartment\")==10", "assert num_position(\"every adult have 32 teeth\")==17", "assert num_position(\"isha has 79 chocolates in her bag\")==9"]}
+{"src": "mbpp_ja", "id": "685", "question": "1からnまでの素数の和を求めるpython関数を書きなさい。", "expected": "685", "test_list": ["assert sum_Of_Primes(10) == 17", "assert sum_Of_Primes(20) == 77", "assert sum_Of_Primes(5) == 10"]}
+{"src": "mbpp_ja", "id": "220", "question": "最大 n 個のスペース、コンマ、ドットをコロンに置き換える関数を書きなさい。", "expected": "220", "test_list": ["assert replace_max_specialchar('Python language, Programming language.',2)==('Python:language: Programming language.')", "assert replace_max_specialchar('a b c,d e f',3)==('a:b:c:d e f')", "assert replace_max_specialchar('ram reshma,ram rahim',1)==('ram:reshma,ram rahim')"]}
+{"src": "mbpp_ja", "id": "465", "question": "与えられた辞書から空の項目を削除する関数を書きなさい。", "expected": "465", "test_list": ["assert drop_empty({'c1': 'Red', 'c2': 'Green', 'c3':None})=={'c1': 'Red', 'c2': 'Green'}", "assert drop_empty({'c1': 'Red', 'c2': None, 'c3':None})=={'c1': 'Red'}", "assert drop_empty({'c1': None, 'c2': 'Green', 'c3':None})=={ 'c2': 'Green'}"]}
+{"src": "mbpp_ja", "id": "648", "question": "与えられたリストの中で、n番目の値と(n+1)番目の値、(n+1)番目の値とn番目の値の位置を交換する関数を書きなさい。", "expected": "648", "test_list": ["assert exchange_elements([0,1,2,3,4,5])==[1, 0, 3, 2, 5, 4] ", "assert exchange_elements([5,6,7,8,9,10])==[6,5,8,7,10,9] ", "assert exchange_elements([25,35,45,55,75,95])==[35,25,55,45,95,75] "]}
+{"src": "mbpp_ja", "id": "142", "question": "与えられた3つのリストの同じペアを数える関数を書きなさい。", "expected": "142", "test_list": ["assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,9],[2,1,3,1,2,6,7,9])==3", "assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,8],[2,1,3,1,2,6,7,8])==4", "assert count_samepair([1,2,3,4,2,6,7,8],[2,2,3,1,2,6,7,8],[2,1,3,1,2,6,7,8])==5"]}
+{"src": "mbpp_ja", "id": "256", "question": "与えられた非負数より小さい素数の数を数える python 関数を書きなさい。", "expected": "256", "test_list": ["assert count_Primes_nums(5) == 2", "assert count_Primes_nums(10) == 4", "assert count_Primes_nums(100) == 25"]}
+{"src": "mbpp_ja", "id": "31", "question": "ヒープキューアルゴリズムを使用して、ソートされた整数のリストから最も頻繁に出現する上位k個の整数を見つける関数を書きなさい。", "expected": "31", "test_list": ["assert func([[1, 2, 6], [1, 3, 4, 5, 7, 8], [1, 3, 5, 6, 8, 9], [2, 5, 7, 11], [1, 4, 7, 8, 12]],3)==[5, 7, 1]", "assert func([[1, 2, 6], [1, 3, 4, 5, 7, 8], [1, 3, 5, 6, 8, 9], [2, 5, 7, 11], [1, 4, 7, 8, 12]],1)==[1]", "assert func([[1, 2, 6], [1, 3, 4, 5, 7, 8], [1, 3, 5, 6, 8, 9], [2, 5, 7, 11], [1, 4, 7, 8, 12]],5)==[6, 5, 7, 8, 1]"]}
+{"src": "mbpp_ja", "id": "592", "question": "二項係数の積の和を求めるpython関数を書きなさい。", "expected": "592", "test_list": ["assert sum_Of_product(3) == 15", "assert sum_Of_product(4) == 56", "assert sum_Of_product(1) == 1"]}
+{"src": "mbpp_ja", "id": "93", "question": "a'のb'乗を計算する関数を書きなさい。", "expected": "93", "test_list": ["assert power(3,4) == 81", "assert power(2,3) == 8", "assert power(5,5) == 3125"]}
+{"src": "mbpp_ja", "id": "328", "question": "与えられたリストを指定された数だけ左方向に回転させる関数を書きなさい。", "expected": "328", "test_list": ["assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],3,4)==[4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4]", "assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],2,2)==[3, 4, 5, 6, 7, 8, 9, 10, 1, 2]", "assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],5,2)==[6, 7, 8, 9, 10, 1, 2]"]}
+{"src": "mbpp_ja", "id": "546", "question": "文字列中に最後に出現した文字を見つける関数を書きなさい。", "expected": "546", "test_list": ["assert last_occurence_char(\"hello world\",'l')==10", "assert last_occurence_char(\"language\",'g')==7", "assert last_occurence_char(\"little\",'y')==None"]}
+{"src": "mbpp_ja", "id": "238", "question": "与えられた文字列の空でない部分文字列の数を数える python 関数を書きなさい。", "expected": "238", "test_list": ["assert number_of_substrings(\"abc\") == 6", "assert number_of_substrings(\"abcd\") == 10", "assert number_of_substrings(\"abcde\") == 15"]}
+{"src": "mbpp_ja", "id": "581", "question": "四角錐の表面積を求める python 関数を書きなさい。", "expected": "581", "test_list": ["assert surface_Area(3,4) == 33", "assert surface_Area(4,5) == 56", "assert surface_Area(1,2) == 5"]}
+{"src": "mbpp_ja", "id": "504", "question": "最初の n 個の自然数の 3 乗和を求める python 関数を書きなさい。", "expected": "504", "test_list": ["assert sum_Of_Series(5) == 225", "assert sum_Of_Series(2) == 9", "assert sum_Of_Series(3) == 36"]}
+{"src": "mbpp_ja", "id": "194", "question": "8進数を10進数に変換するpython関数を書きなさい。", "expected": "194", "test_list": ["assert octal_To_Decimal(25) == 21", "assert octal_To_Decimal(30) == 24", "assert octal_To_Decimal(40) == 32"]}
+{"src": "mbpp_ja", "id": "78", "question": "奇数のセットビットを持つ整数の数を求める python 関数を書きなさい。", "expected": "78", "test_list": ["assert count_With_Odd_SetBits(5) == 3", "assert count_With_Odd_SetBits(10) == 5", "assert count_With_Odd_SetBits(15) == 8"]}
+{"src": "mawps", "id": "911", "question": "クラスには9人の生徒がおり、チケットは81枚です。このチケットを生徒たちに均等に分配すると、一人あたり何枚もらえるでしょうか？", "expected": "9"}
+{"src": "mawps", "id": "192", "question": "ある暑い日、佐々木はバケツ1杯の水をプラスチック製の水遊び用プールに注ぎました。数分後、彼はさらにバケツ8.8杯を追加しました。佐々木はプールにどれくらいの水を入れましたか？", "expected": "9.8"}
+{"src": "mawps", "id": "987", "question": "砂川が時速5kmで3時間走った場合。砂川は何km走ったでしょうか？", "expected": "15"}
+{"src": "mawps", "id": "12", "question": "引き出しの中に鉛筆が2本あります。加藤は引き出しの中に鉛筆を3本入れました。今、引き出しに鉛筆は全部で何本ありますか？", "expected": "5"}
+{"src": "mawps", "id": "712", "question": "田中は土曜日にショッピングモールに服を買いに行きました。彼女は9.24円のズボン、8.25円のシャツを買うために20円で払いました。田中はお釣りをいくらもらいましたか？", "expected": "2.51"}
+{"src": "mawps", "id": "407", "question": "宮沢くんは21円貯金していました。あと15円のお小遣いをもらったら、6円のおもちゃを何個買えますか？", "expected": "6"}
+{"src": "mawps", "id": "662", "question": "隆聖はケーキを焼くために、スーパーで7ダースの卵を買いました。1ダースは12個です。隆聖は何個の卵を買いましたか？", "expected": "84"}
+{"src": "mawps", "id": "111", "question": "山田はバスケットボールのゲームを520円、レースのゲームを423円で購入しました。山田はテレビゲームにいくら使いましたか？", "expected": "943"}
+{"src": "mawps", "id": "766", "question": "箱の中に卵が7個あり、大内がさらに4個入れると、箱の中には何個の卵があるでしょうか？", "expected": "11"}
+{"src": "mawps", "id": "45", "question": "山口は46個、高橋は47個、佐藤は12個の梨を摘み取りました。合計で何個の梨を収穫したのでしょうか？", "expected": "105"}
+{"src": "mawps", "id": "433", "question": "新築の建物に14枚の窓が必要でした。建築業者はそのうちの8枚をすでに取り付けていました。それぞれの窓を取り付けるのに8時間かかるとすると、残りの窓を取り付けるのにどれくらいの時間がかかるでしょうか？", "expected": "48"}
+{"src": "mawps", "id": "330", "question": "あるペットショップには、シャム猫15匹と家猫49匹がいました。セールで19匹が売れました。残り何匹になったでしょう？", "expected": "45"}
+{"src": "mawps", "id": "280", "question": "あるペットショップにシャム猫38匹と家猫25匹がいました。セールで45匹売れました。残り何匹になったでしょう？", "expected": "18"}
+{"src": "mawps", "id": "784", "question": "佐川は卵を98個持っています。彼女はさらに8個買いました。佐川の手持ちの卵は何個でしょう？", "expected": "106"}
+{"src": "mawps", "id": "829", "question": "箱の中に22個のオレンジが入っています。箱沢は7個のオレンジを取りました。残りは何個ですか？", "expected": "15"}
+{"src": "mawps", "id": "965", "question": "茶島は96個のボールを持っています。井上は4個のボールを持っています。彼は9個を失います。茶島は何個のボールを持っているでしょう？", "expected": "87"}
+{"src": "mawps", "id": "213", "question": "前崎は9.8グラムの砂糖を買いましたが、5.2グラムを床にこぼしました。どのくらいの砂糖がまだ残っていますか？", "expected": "4.6"}
+{"src": "mawps", "id": "166", "question": "智美は美容院に行き、0.375センチメートルの髪を切ってもらいました。次の日、彼女はまた行って、さらに0.5センチを切ってもらいました。彼女は全部でどれくらいの髪を切ったのでしょうか？", "expected": "0.875"}
+{"src": "mawps", "id": "628", "question": "松山は青いビー玉を5個持っています。恵子は松山より2倍多く青いビー玉を持っています。恵子は青いビー玉を何個持っていますか？", "expected": "10"}
+{"src": "mawps", "id": "950", "question": "斉藤は37本のクレヨンを持っています。彼女は佐藤からさらに5本もらう。その後、斉藤さんはお店でカードを16枚買いました。斉藤さんは全部で何枚のクレヨンを持っていますか？", "expected": "42"}
+{"src": "mawps", "id": "997", "question": "甘利が金田の家まで時速2kmで歩いて5時間かかりました。甘利の家から金田の家までの距離は何kmでしょう？", "expected": "10"}
+{"src": "mawps", "id": "84", "question": "山口は3枚のポケモンカードを持っています。村田は山口のポケモンカードのうち2枚を買いました。山口は今何枚ポケモンカードを持っていますか？", "expected": "1"}
+{"src": "mawps", "id": "273", "question": "筒井は11円を持っていました。誕生日に18円もらいましたが、10円は新しいゲームに使いました。今、彼はいくら持っているのでしょう？", "expected": "19"}
+{"src": "mawps", "id": "217", "question": "4.1kgの砂を積んだトラックが工事現場まで移動し、途中で2.4kgの砂を失いました。工事現場に到着したとき、トラックに積んでいる砂の量は何kgですか？", "expected": "1.7"}
+{"src": "mawps", "id": "211", "question": "ある建設会社が砂利を5.91トン、砂を8.11トン購入しました。全部で何トン購入したでしょうか？", "expected": "14.02"}
+{"src": "mawps", "id": "31", "question": "山崎は赤い風船31個と緑の風船15個を持っています。松本は赤い風船を24個持っています。合計でいくつの赤い風船を持っているのでしょうか？", "expected": "55"}
+{"src": "mawps", "id": "708", "question": "拓也はフットボールゲームを14.02円、戦略ゲームを9.46円、バットマンゲームを12.04円で購入しました。拓也はビデオゲームにいくら使いましたか？", "expected": "35.52"}
+{"src": "mawps", "id": "511", "question": "連続する3つの偶数の和は162です。3つの数のうち一番小さいのは何でしょう？", "expected": "52"}
+{"src": "mawps", "id": "889", "question": "子どもたちはそれぞれ6本の鉛筆を持っています。子供が2人いる場合、鉛筆は全部で何本ありますか？", "expected": "12"}
+{"src": "mawps", "id": "168", "question": "毛利がピザの配達を始めたとき、車には0.5リットルのガソリンがありました。彼女はピザ屋に戻ったとき、0.16666666666リットルのガソリンが残っていました。毛利が使ったガソリンはいくらですか？", "expected": "0.3333333333333333"}
+{"src": "mawps", "id": "158", "question": "中川はアップルパイを作りました。彼女はシナモン大さじ0.66666666666とナツメグ大さじ0.5を使いました。中川が使ったシナモンはナツメグよりどれぐらい多いですか？", "expected": "0.16666666666666666"}
+{"src": "mawps", "id": "719", "question": "海中の石油パイプが破損しました。エンジニアがパイプの修理を始める前に、6522リットルのオイルが海中に漏れました。エンジニアが作業している間、パイプからはさらに5,165リットルの石油が漏れました。全部で何リットルの石油が海に漏れたでしょう？", "expected": "11687"}
+{"src": "mawps", "id": "113", "question": "亜里沙はおもちゃを買いました。彼女はサッカーボールを571円で買い、ビー玉を659円で買いました。亜里沙はおもちゃに全部でいくら使いましたか？", "expected": "1230"}
+{"src": "mawps", "id": "991", "question": "竹内が時速3kmで5時間歩いた場合。竹内は何km歩きましたか？", "expected": "15"}
+{"src": "mawps", "id": "721", "question": "阿部さん一家はバハマから日本へ移住したため、日本円に換金することになりました。当座預金は6359円、普通預金は3485円です。何円持っているのでしょう？", "expected": "9844"}
+{"src": "mawps", "id": "603", "question": "3ヶ月のシーズン中に行われたサッカーの試合は全部で27試合でした。試合を等分すると、1ヵ月に何試合行われるでしょうか？", "expected": "9"}
+{"src": "mawps", "id": "30", "question": "小林は15個の貝殻を、斎藤は43個の貝殻を砂浜で見つけました。二人が貝殻を洗ってみると、29個が割れていることがわかりました。二人は何個の貝殻を見つけましたか？", "expected": "58"}
+{"src": "mawps", "id": "526", "question": "リンゴの木から隆聖が2個、松山が9個リンゴを取りました。合計で何個のりんごをとりましたか？", "expected": "11"}
+{"src": "mawps", "id": "961", "question": "青嶋は75個の卵を持っています。金田は卵を17個持っています。青嶋は70個を失います。青嶋の卵は何個になるでしょうか？", "expected": "5"}
+{"src": "mawps", "id": "380", "question": "学校の学園祭のために、佐藤は28個のカップケーキを作りました。もし彼女が25個売って、さらに8個作ったら、カップケーキは何個になるでしょうか？", "expected": "11"}
+{"src": "mawps", "id": "666", "question": "永田は洗車で12のコインを稼ぎました。9のコインを無くしてたとすると、永田まだはいくら持っているのでしょう？", "expected": "3"}
+{"src": "mawps", "id": "923", "question": "近藤の飴コレクションには、30個の飴があります。この飴を10のグループに分けると、それぞれのグループにはいくつありますか？", "expected": "3"}
+{"src": "mawps", "id": "241", "question": "佐藤は貝殻6個とヒトデ4個を見つけましたが、そのうち4個の貝殻が割れていました。佐藤は、割れていない貝殻を何個見つけましたか？", "expected": "2"}
+{"src": "mawps", "id": "731", "question": "高嶺は、銀行口座から69円を取り出したところです。その結果、口座には現在26935円残っています。振り込む前の口座の残高はいくらですか？", "expected": "27004"}
+{"src": "mawps", "id": "70", "question": "松本が51個のカボチャを栽培しました。佐藤は、23個のかぼちゃを育てました。ふたりは合計で何個のカボチャを栽培したのでしょうか？", "expected": "74"}
+{"src": "mawps", "id": "638", "question": "敦子は家の掃除をすると1時間に12.50円稼げます。12時間働いたら、いくら稼げるでしょうか？", "expected": "150"}
+{"src": "mawps", "id": "397", "question": "岡本は食料品店で袋詰めをしていて、時給は6円でした。月曜日に彼は5時間働き、火曜日にも5時間働きました。この2日間で、岡本はいくら稼いだでしょう？", "expected": "60"}
+{"src": "mawps", "id": "912", "question": "引野さんは3つの飴を箱に入れています。3つの箱がある場合、それぞれの箱にはいくつの飴が入るでしょうか？", "expected": "1"}
+{"src": "mawps", "id": "541", "question": "引き出しの中には41本の鉛筆があります。涼太はさらに30本の鉛筆を引き出しの中に入れました。今、鉛筆は全部で何本ありますか？", "expected": "71"}
+{"src": "mawps", "id": "135", "question": "ある多国籍企業には、2041人のパートタイム従業員と63093人のフルタイム従業員がいます。この会社で働いている従業員は何人ですか？", "expected": "65134"}
+{"src": "mawps", "id": "798", "question": "翔子は57個のリンゴを持っています。彼女はさらに95個を見つけました。翔子は全部で何個のりんごを持っていますか？", "expected": "152"}
+{"src": "mawps", "id": "487", "question": "あるお店で48冊の塗り絵の在庫があったそうです。そのうち38冊は売りに出されました。まだあるものは、1つの棚に5つずつ並べました。棚は何個必要ですか？", "expected": "2"}
+{"src": "mawps", "id": "141", "question": "株式会社東京ドームは昨シーズン、合計9570枚のチケットを販売しました。シーズン前半に3867枚売れたとすると、後半は何枚売れたのでしょうか？", "expected": "5703"}
+{"src": "mawps", "id": "423", "question": "ある画家がビルの9部屋を塗装する必要がありました。各部屋を塗るのに8時間かかります。すでに5つの部屋を塗ったとすると、残りの部屋を塗るにはあとどれくらいかかるでしょうか？", "expected": "32"}
+{"src": "mawps", "id": "695", "question": "沙羅は43個のかぼちゃを栽培しましたが、ウサギは23個のかぼちゃを食べてしまいました。沙羅は何個のかぼちゃを残しているのでしょう？", "expected": "20"}
+{"src": "mawps", "id": "368", "question": "中西さんの冷蔵庫には、14本の水がありました。そのうち8本を飲み干し、さらに45本を買ったとしたら、何本になるでしょうか？", "expected": "51"}
+{"src": "mawps", "id": "619", "question": "涼太は48冊。愛美は涼太の8倍の本を持っています。愛美は何冊持っているのでしょう？", "expected": "384"}
+{"src": "mawps", "id": "345", "question": "北川は1月に33円持っていました。3月までに4円使いました。もし、お母さんからさらに32円をもらいましたら、いくらになるでしょうか？", "expected": "61"}
+{"src": "mawps", "id": "251", "question": "あるペットショップにシャム猫13匹と家猫5匹がいました。セールで10匹売れました。残りの猫は何匹でしょう？", "expected": "8"}
+{"src": "mawps", "id": "956", "question": "江美里は63枚のカードを集めました。江美里のお父さんが江美里に7枚を追加で渡しました。北沢はリンゴを13個持っています。江美里は何枚持っていますか？", "expected": "70"}

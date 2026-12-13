@@ -37,10 +37,21 @@
 # (existing long-context cells cover the axis), IFBench (no
 # official HF/GitHub data found quickly).
 #
+# Added 2026-12-13 (llm-jp-eval remainder, rotating pool 13 -> 18,
+# cells unchanged): JSeM 60 (yes/no/unknown balanced), BSD
+# 3-Clause, github.com/DaisukeBekki/JSeM; JSICK test 60 balanced,
+# CC BY-SA 4.0, github.com/verypluming/JSICK; JEMHopQA dev 60
+# (closed-book multi-hop QA, no context), CC BY-SA 4.0,
+# github.com/aiishii/JEMHopQA; MBPP-ja 60, CC BY 4.0,
+# huggingface.co/datasets/llm-jp/mbpp-ja; MAWPS-ja 60,
+# Apache-2.0, github.com/nlp-waseda/chain-of-thought-ja-dataset.
+# MBPP prompt fixed the same day: show the first assert as an
+# example (function name was missing; 46/50 wrong were NameError).
+#
 # Per cycle, items are sampled without replacement with seed=cycle.
 # Core sources every cycle: GSM8K 3, IFEval 2 (bare/tech x
 # minimal/low), JSQuAD/JNLI/JCommonsenseQA 2 each (bare/tech x
-# minimal) = 32 cells. Rotating sources: 7 of the 13 expanded
+# minimal) = 32 cells. Rotating sources: 7 of the 18 expanded
 # sources per cycle x 2 items x bare/tech x minimal = 28 cells.
 # Total +60 cells/cycle. Scoring is mechanical only; IFEval
 # checkers follow the official semantics (word counting
@@ -392,9 +403,16 @@ def _code_prompts(item):
 
 
 def _mbpp_prompts(item):
-    bare = item["question"] + " Output only Python code."
-    tech = (item["question"] + "\nWrite a complete Python function "
-            "that passes hidden tests, including edge cases. "
+    # Fixed 2026-12-13: the original prompt omitted the function
+    # name the tests call, so 46/50 wrong answers were NameError.
+    # Like the official MBPP prompt, show the first assert as an
+    # example; the remaining asserts stay hidden for scoring.
+    example = item["test_list"][0]
+    bare = (item["question"] + "\nYour code should pass this test:\n"
+            + example + "\nOutput only Python code.")
+    tech = (item["question"] + "\nYour code should pass this test:\n"
+            + example + "\nWrite a complete Python function that "
+            "also passes hidden tests, including edge cases. "
             "Output only the code in one python code block.")
     return bare, tech
 
@@ -416,6 +434,41 @@ def _janli_prompts(item):
             "最後の行に「答え: ○」の形で英語のラベルだけを"
             "書いてください。")
     return base, tech
+
+
+def _jsem_prompts(item):
+    base = ("文1が正しいとき、文2は必ず正しいと言えますか。"
+            "次の3つから1つ選んでください：yes（言える）/ "
+            "no（言えない、文1と両立しない）/ "
+            "unknown（どちらとも言えない）"
+            "\n\n文1：" + item["sentence1"]
+            + "\n文2：" + item["sentence2"])
+    tech = (base + "\n\n判定基準：文1だけから文2が確実に言える"
+            "場合のみyes、文1と文2が両立しない場合のみno、"
+            "どちらとも言えない場合はunknown。"
+            "最後の行に「答え: ○」の形で英語のラベルだけを"
+            "書いてください。")
+    return base, tech
+
+
+def _jemhopqa_prompts(item):
+    bare = item["question"]
+    tech = (item["question"] + "\n\n答えは短い名詞句で、"
+            "最後の行に「答え: ○」の形で書いてください。")
+    return bare, tech
+
+
+def _mbpp_ja_prompts(item):
+    example = item["test_list"][0]
+    bare = (item["question"] + "\n次のテストを通過するコードを"
+            "書いてください：\n" + example
+            + "\nPythonコードだけを出力してください。")
+    tech = (item["question"] + "\n次のテストを通過するコードを"
+            "書いてください：\n" + example
+            + "\n隠れたテスト（境界条件を含む）も通過する完全な"
+            "Python関数を書き、コードブロック1つにコードだけを"
+            "出力してください。")
+    return bare, tech
 
 
 def _mifeval_prompts(item):
@@ -443,9 +496,14 @@ _BUILDERS = {
     "mgsm_ja": _mgsm_prompts,
     "janli": _janli_prompts,
     "mifeval_ja": _mifeval_prompts,
+    "jsem": _jsem_prompts,
+    "jsick": _jnli_prompts,
+    "jemhopqa": _jemhopqa_prompts,
+    "mbpp_ja": _mbpp_ja_prompts,
+    "mawps": _mgsm_prompts,
 }
 
-# Core sources every cycle; rotating sources 7-of-13 per cycle.
+# Core sources every cycle; rotating sources 7-of-18 per cycle.
 _CORE_PLAN = {
     "gsm8k": (3, ("minimal", "low")),
     "ifeval": (2, ("minimal", "low")),
@@ -455,7 +513,8 @@ _CORE_PLAN = {
 }
 _ROTATING = ["mmlu", "arc", "hellaswag", "bbh", "truthfulqa",
              "simpleqa", "math500", "humaneval", "mbpp", "mgsm_ja",
-             "janli", "jhumaneval", "mifeval_ja"]
+             "janli", "jhumaneval", "mifeval_ja",
+             "jsem", "jsick", "jemhopqa", "mbpp_ja", "mawps"]
 
 
 def build_v24_cells(cycle, cell_factory):
@@ -493,7 +552,9 @@ def verify_v24():
         "jcommonsenseqa": 60, "mmlu": 80, "arc": 80, "hellaswag": 80,
         "bbh": 80, "truthfulqa": 80, "simpleqa": 80, "math500": 80,
         "humaneval": 60, "mbpp": 60, "mgsm_ja": 80, "janli": 40,
-        "jhumaneval": 60, "mifeval_ja": 80}
+        "jhumaneval": 60, "mifeval_ja": 80,
+        "jsem": 60, "jsick": 60, "jemhopqa": 60, "mbpp_ja": 60,
+        "mawps": 60}
     # unique ids per source
     for src, rows in pools.items():
         assert len({str(r["id"]) for r in rows}) == len(rows), src
@@ -517,6 +578,19 @@ def verify_v24():
     for src in ("humaneval", "jhumaneval"):
         assert all(r["test"] and r["expected"] for r in pools[src])
     assert all(r["test_list"] for r in pools["mbpp"])
+    # MBPP / MBPP-ja prompts must show the first assert (function
+    # name) -- regression check for the 2026-12-13 design fix.
+    for src in ("mbpp", "mbpp_ja"):
+        for r in pools[src]:
+            bare, tech = _BUILDERS[src](r)
+            assert r["test_list"][0] in bare and \
+                r["test_list"][0] in tech, (src, r["id"])
+    assert Counter(r["expected"] for r in pools["jsem"]) == {
+        "yes": 20, "no": 20, "unknown": 20}
+    assert Counter(r["expected"] for r in pools["jsick"]) == {
+        "entailment": 20, "neutral": 20, "contradiction": 20}
+    for r in pools["mawps"]:
+        float(r["expected"])
     assert check_ifeval_one("punctuation:no_comma", {}, "no commas")
     assert not check_ifeval_one("punctuation:no_comma", {}, "a, b")
     assert check_ifeval_one(
