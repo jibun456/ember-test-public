@@ -61,7 +61,7 @@ retries_429), committed/pushed after each cycle. results.json keeps
 the legacy summary keys plus design fields.
 
 Guards:
-- Time budget EMBER_BUDGET_MIN (default 300 min, under the 6h limit).
+- Time budget EMBER_BUDGET_MIN (default 350 min, just under the 6h Actions limit).
 - Converted-cost cap EMBER_COST_CAP_USD (default 50; billing disabled
   and free period, so this should not stop a run).
 - After 2026-12-16 17:00 JST (reported free-period end) only one cycle
@@ -72,7 +72,7 @@ evening at ~115 calls/min sustained, under the 150 RPM limit).
 
 Estimated cycle time: ~400 cells at 100 RPM is at least ~240s of
 rate budget; with latency tails, roughly 4-4.5 min per cycle, i.e.
-about 65 cycles per 300-min run.
+about 75 cycles per 350-min run.
 
 The key comes only from META_MODEL_API_KEY (Actions secret). Never
 print it. Run with --selftest for offline checks (no API calls).
@@ -1174,7 +1174,7 @@ class Runner:
         record = {"run": run_id, "cycle": cycle, "name": c["name"],
                   "effort": c["effort"], "temperature": temperature,
                   "max_tokens": c["max_tokens"], "meta": c["meta"],
-                  "retries_429": 0,
+                  "retries_429": 0, "retries_5xx": 0,
                   "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ",
                                           time.gmtime())}
         # Estimated tokens: prompt chars as an upper-bound proxy plus a
@@ -1207,6 +1207,22 @@ class Runner:
                     time.sleep(wait)
                     attempt += 1
                     continue
+                # Transient backend errors (504 service_overloaded,
+                # 503 memory_pressure/backend_connection_lost, 500):
+                # retry with backoff instead of failing the cell.
+                # 2026-12-13: 274/274 fails in run 20261212T150452Z
+                # cycles 1-29 were these, in bursts.
+                if e.code in (500, 502, 503, 504) \
+                        and record["retries_5xx"] < 3:
+                    record["retries_5xx"] += 1
+                    wait = [10, 30, 60][record["retries_5xx"] - 1] \
+                        + random.uniform(0, 5)
+                    print("HTTP %s on %s/%s retry %d, wait %.0fs"
+                          % (e.code, c["name"], c["effort"],
+                             record["retries_5xx"], wait), flush=True)
+                    self.limiter.cooldown(min(wait, 30))
+                    time.sleep(wait)
+                    continue
                 if e.code == 429:
                     with self.lock:
                         self.totals["http429"] += 1
@@ -1235,7 +1251,7 @@ def main():
     if not key:
         print("META_MODEL_API_KEY is not set", file=sys.stderr)
         return 1
-    budget_min = float(os.environ.get("EMBER_BUDGET_MIN", "300"))
+    budget_min = float(os.environ.get("EMBER_BUDGET_MIN", "350"))
     cost_cap = float(os.environ.get("EMBER_COST_CAP_USD", "50"))
     concurrency = int(os.environ.get("EMBER_CONCURRENCY", "16"))
     rpm = float(os.environ.get("EMBER_RPM", "100"))
