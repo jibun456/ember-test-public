@@ -682,6 +682,11 @@ from ember_tasks_v23 import build_v23_cells, verify_v23
 # v2.4 public-dataset tasks (GSM8K/IFEval/JGLUE) + extracted data.
 from ember_tasks_v24 import build_v24_cells, verify_v24
 
+# v2.5 held-out tasks (added 2026-12-14, Daiki's choice 1-1):
+# six new tasks not used to derive the final-analysis conclusions,
+# bare vs conclusion-improved prompt, minimal only (12 cells).
+from ember_tasks_v25 import build_v25_cells, verify_v25
+
 
 # ---------------------------------------------------------------------
 # Long context: needle (vault code) buried in synthetic filler with
@@ -850,6 +855,8 @@ def build_cells(cycle, run_seed):
     # Public datasets (v2.4): 60 cells sampled per cycle (seed=cycle)
     # from 18 public-dataset pools (core + rotating).
     cells.extend(build_v24_cells(cycle, cell))
+    # Held-out tasks (v2.5): 6 tasks x bare/improved x minimal = 12.
+    cells.extend(build_v25_cells(cycle, cell))
     return cells
 
 
@@ -1055,6 +1062,10 @@ def selftest():
     v24 = [c for c in cells if c["meta"]["group"] == "public_v24"]
     assert len(v24) == 60, len(v24)
     assert verify_v24()
+    # --- v2.5 checks ---
+    v25 = [c for c in cells if c["meta"]["group"] == "heldout_v25"]
+    assert len(v25) == 12, len(v25)
+    assert verify_v25()
     print("selftest OK")
     return 0
 
