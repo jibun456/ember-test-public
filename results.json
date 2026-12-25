@@ -1,5 +1,5 @@
 {
-  "run": "20261224T223212Z",
+  "run": "20261225T223054Z",
   "model": "muse-ember-1.1",
   "cycles_done": 1,
   "temperature_supported": false,
@@ -16,5 +16,5 @@
   "cells_per_cycle": 476,
   "concurrency": 16,
   "rpm_limit": 100.0,
-  "updated_utc": "2026-12-24T22:36:53Z"
+  "updated_utc": "2026-12-25T22:35:35Z"
 }
